@@ -1,0 +1,19 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_res_partner_id_no" model="ir.sequence">
+            <field name="name">Partner ID No</field>
+            <field name="code">res.partner.id.no</field>
+            <field name="prefix">IDN</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+        <record id="action_sorting_order_download_excel" model="ir.actions.server">
+          <field name="name">Print Excel</field>
+           <field name="model_id" ref="model_sorting_order"/>
+           <field name="binding_model_id" ref="model_sorting_order"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_download_excel()</field>
+        </record>
+    </data>
+</odoo>

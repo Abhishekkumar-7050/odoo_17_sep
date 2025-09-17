@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+     <template id="redirect_form" name="Tap Redirect Form">
+            <form t-att-action="api_url" method="get">
+                <t t-foreach="url_params" t-as="param">
+                    <input type="hidden" t-att-name="param" t-att-value="url_params[param]"/>
+                </t>
+            </form>
+    </template>
+
+
+
+
+    <!-- Inline Form Template -->
+    <template id="inline_form">
+        <div t-attf-id="tap-container-{{provider_id}}">
+            <t t-call="tap_payments.payment_details"/>
+        </div>
+    </template>
+
+    <!-- Token Inline Form Template -->
+    <template id="token_inline_form">
+        <div t-attf-id="tap-token-container-{{provider_id}}">
+            <t t-call="tap_payments.payment_details"/>
+        </div>
+    </template>
+
+    <!-- Express Checkout Form Template -->
+    <template id="express_checkout_form">
+        <div t-attf-id="tap-express-container-{{provider_id}}">
+            <t t-call="tap_payments.payment_details"/>
+        </div>
+    </template>
+
+    <!-- Express Inline Form Template -->
+    <template id="express_inline_form">
+        <div t-attf-id="tap-express-inline-container-{{provider_id}}">
+            <t t-call="tap_payments.payment_details"/>
+        </div>
+    </template>
+
+    <!-- Payment Details Partial Template -->
+    <template id="payment_details" name="Tap: Payment Form">
+        <div class="o_payment_form">
+            <p>Redirecting to Tap Payments...</p>
+            <!-- You can customize this with your Tap JS or HTML later -->
+        </div>
+    </template>
+
+
+    
+</odoo>

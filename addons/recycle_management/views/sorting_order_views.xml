@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sorting_order_form" model="ir.ui.view">
+    <field name="name">sorting.order.form</field>
+    <field name="model">sorting.order</field>
+    <field name="arch" type="xml">
+        <form string="Sorting Order" delete="0">
+            <header>
+                <button name="action_in_consume" type="object" string="Consume" invisible="stage != 'draft'"/>
+                <button name="action_completed" type="object" string="Complete"  invisible="stage != 'in_process'"/>
+                <field name="stage" widget="statusbar" statusbar_visible="draft,in_process,completed" readonly="1"/>
+            </header>
+            <sheet>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_show_sorting_order_receipts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-bars"
+                            invisible="not picking_ids">
+                    <field name="picking_ids" widget="statinfo" string="Moves"/>
+                    </button>
+                </div>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="partner_id"  readonly="1" force_save="1"/>
+                        <field name="purchase_order_id" readonly="is_auto_create"/>
+                        <field name="yield_percent" readonly="1" force_save="1"/>
+                    </group>
+                    <group>
+                        <field name="gross_product_id" readonly="1" force_save="1"/>
+                        <field name="gross_weight" readonly="1" force_save="1"/>
+                        <field name="lot_no_id" readonly="1" force_save="1"/>
+                        <field name="sorting_order_id" readonly="1" invisible="not sorting_order_id"/>
+                    </group>
+                </group>
+
+                <!-- Add Sorted Products One2many Table -->
+                <notebook>
+                    <page string="Sorted Products">
+                        <field name="sorted_product_ids" mode="list" readonly="stage in ['in_process','completed']">
+                            <list editable="bottom">
+                                <field name="product_id" force_save="1" context="{'default_is_from_so': True}"/>
+                                <field name="bin_a"  optional="show" force_save="1"/>
+                                <field name="bin_b"  optional="hide" force_save="1"/>
+                                <field name="bin_c"  optional="hide" force_save="1"/>
+                                <field name="bin_d"  optional="hide" force_save="1"/>
+                                <field name="bin_e"  optional="hide" force_save="1"/>
+                                <field name="bin_f"  optional="hide" force_save="1"/>
+                                <field name="bin_g"  optional="hide" force_save="1"/>
+                                <field name="bin_h"  optional="hide" force_save="1"/>
+                                <field name="bin_i"  optional="hide" force_save="1"/>
+                                <field name="bin_j"  optional="hide" force_save="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+
+                <group col="2">
+                    <group>
+                        <field name="name" invisible="1"/>
+                    </group>
+                    <group style="margin-left:70%">
+                            <group col="2" style="width:100%;">
+                            <p><b>Total</b></p>
+                            <field name="total_bin_a"  invisible="not total_bin_a" readonly="1"/>
+                            <field name="total_bin_b"  invisible="not total_bin_b" readonly="1"/>
+                            <field name="total_bin_c"  invisible="not total_bin_c" readonly="1"/>
+                            <field name="total_bin_d"  invisible="not total_bin_d" readonly="1"/>
+                            <field name="total_bin_e"  invisible="not total_bin_e" readonly="1"/>
+                            <field name="total_bin_f"  invisible="not total_bin_f" readonly="1"/>
+                            <field name="total_bin_g"  invisible="not total_bin_g" readonly="1"/>
+                            <field name="total_bin_h"  invisible="not total_bin_h" readonly="1"/>
+                            <field name="total_bin_i"  invisible="not total_bin_i" readonly="1"/>
+                            <field name="total_bin_j"  invisible="not total_bin_j" readonly="1"/>
+                            <field name="total_recycled_weight" readonly="1"/>
+                            <field name="recycled_percentage" readonly="1"/>
+                            <field name="scrap_weight" readonly="1"/>
+                        </group>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+    </record>
+
+    <record id="view_sorting_order_list" model="ir.ui.view">
+        <field name="name">sorting.order.list</field>
+        <field name="model">sorting.order</field>
+        <field name="arch" type="xml">
+            <list string="Sorting Orders" default_order="id desc" delete="0">
+                <field name="name"/>
+                <field name="partner_id" force_save="1"/>
+                <field name="gross_product_id" force_save="1"/>
+                <field name="purchase_order_id" force_save="1"/>
+                <field name="stage" widget="badge" decoration-muted="stage == 'draft'"
+                                                   decoration-info="stage == 'in_process'"
+                                                   decoration-success="stage == 'completed'"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="action_sorting_order" model="ir.actions.act_window">
+        <field name="name">Sorting Order</field>
+        <field name="res_model">sorting.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+     <menuitem id="menu_sorting_order"
+              name="Sorting Orders"
+              parent="purchase.menu_purchase_root"
+              action="action_sorting_order"
+              sequence="30"/>
+</odoo>
+

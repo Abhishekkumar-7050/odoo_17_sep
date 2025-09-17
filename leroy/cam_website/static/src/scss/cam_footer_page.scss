@@ -1,0 +1,226 @@
+.hero-section {
+    background: linear-gradient(135deg, #3333CC 0%, #4a4ae6 100%);
+    border-radius: 19.2px;
+    margin: 0 auto;
+    max-width: 1174px;
+    padding: 65px 58px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+pointer-events: none;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+}
+
+.hero-title {
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 1rem;
+line-height: 1.2;
+}
+
+.hero-subtitle {
+font-size: 1.1rem;
+margin-bottom: 2rem;
+opacity: 0.9;
+}
+
+.btn-get-started {
+background-color: rgba(255, 255, 255, 0.95);
+color: #3333CC;
+border: none;
+padding: 12px 30px;
+border-radius: 25px;
+font-weight: 600;
+text-decoration: none;
+display: inline-block;
+transition: all 0.3s ease;
+}
+
+.btn-get-started:hover {
+background-color: white;
+color: #3333CC;
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.custom-footer-section {
+background-color: #EDEDFF;
+padding: 129px 80px 50px 80px;
+margin-top: -40px;
+}
+
+.footer-content {
+max-width: 1280px;
+margin: 0 auto;
+}
+
+.footer-logo {
+
+color: white;
+
+border-radius: 5px;
+font-weight: bold;
+display: inline-block;
+margin-bottom: 20px;
+}
+
+.footer-description {
+color: #6c757d;
+font-size: 0.9rem;
+line-height: 1.6;
+margin-bottom: 20px;
+max-width: 300px;
+}
+
+.social-icons a {
+color: #6c757d;
+font-size: 1.2rem;
+margin-right: 15px;
+transition: color 0.3s ease;
+text-decoration: none;
+}
+
+.social-icons a:hover {
+color: #3333CC;
+}
+
+.footer-links h6 {
+color: #333;
+font-weight: 600;
+margin-bottom: 20px;
+}
+
+.footer-links ul {
+list-style: none;
+padding: 0;
+}
+
+.footer-links li {
+margin-bottom: 10px;
+}
+
+.footer-links a {
+color: #6c757d;
+text-decoration: none;
+font-size: 0.9rem;
+transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+color: #3333CC;
+}
+
+.newsletter-section {
+background-color: #EDEDFF;
+border-radius: 10px;
+padding: 0px;
+box-shadow: none;
+width:328px;
+}
+
+.copyright {
+text-align: center;
+color: #6c757d;
+font-size: 0.85rem;
+margin-top: 30px;
+padding-top: 20px;
+border-top: 1px solid #e0e0e0;
+}
+
+.social-footer-btn {
+background-color: #3333CC !important;
+border-color: #3333CC !important;
+width: 35px;
+height: 35px;
+transition: all 0.3s ease;
+}
+
+.social-footer-btn:hover {
+background-color: #2828b8 !important;
+border-color: #2828b8 !important;
+transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+.hero-section {
+    margin: 0 20px;
+    padding: 40px 30px;
+}
+
+.hero-title {
+    font-size: 1.8rem;
+}
+
+.custom-footer-section {
+    padding: 60px 20px 30px 20px;
+}
+
+.footer-content .row > div {
+    margin-bottom: 30px;
+}
+}
+
+@media (max-width: 576px) {
+.hero-title {
+    font-size: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+}
+
+.custom-footer-section {
+    padding: 40px 15px 20px 15px;
+}
+}
+
+
+
+/* --- SCSS Variables --- */
+
+$mobile-breakpoint: 767px;
+
+/*
+  Note: Your HTML has a typo in the class name: "footter-content_div".
+  This SCSS uses the same name to match your code.
+*/
+
+/* --- Main Footer Container --- */
+.footter-content_div {
+
+  @media (max-width: $mobile-breakpoint) {
+    /* Use '&' to refer to the parent selector (.footter-content_div) */
+    & {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .social-icons {
+      justify-content: center;
+    }
+    .footer-description {
+        margin-left: 15px;
+
+    }
+    .footer-logo {
+        margin-top: 15px;
+    }
+  }
+}

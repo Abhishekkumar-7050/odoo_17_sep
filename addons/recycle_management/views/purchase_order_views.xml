@@ -1,0 +1,91 @@
+<odoo>
+    <record id="view_purchase_order_form_inherit_hide_currency" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.hide.currency</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <field name="currency_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="partner_ref" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <button name="action_rfq_send" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <field name="picking_type_id" position="after">
+                <field name="incoming_gross_weight"/>
+            </field>
+            <field name="incoming_gross_weight" position="after">
+                <field name="yield_percent"/>
+            </field>
+            <button name="print_quotation" position="attributes">
+                <attribute name="string">Print</attribute>
+            </button>
+            <xpath expr="//header/button[@name='print_quotation']" position="attributes">
+                <attribute name="class"></attribute>
+            </xpath>
+            <field name="state" position="replace">
+                <field name="state" widget="statusbar" statusbar_visible="draft,purchase" readonly="1"/>
+            </field>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="readonly">state in ('purchase', 'done')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom'][2]" position="attributes">
+                <attribute name="string">Unit</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="attributes">
+                <attribute name="domain">[('purchase_ok', '=', True),('is_from_so', '=', False),'|',
+                ('company_id', '=', False), ('company_id', '=', parent.company_id)]</attribute>
+            </xpath>
+            <field name="product_qty" position="after">
+                <field name="gross_weight"/>
+            </field>
+            <field name="gross_weight" position="after">
+                <field name="net_weight"/>
+            </field>
+            <field name="partner_id" position="attributes">
+                <attribute name="readonly">is_from_website</attribute>
+            </field>
+            <field name="date_order" position="attributes">
+                <attribute name="widget">date_range_restrictor</attribute>
+                <attribute name="options">{"min_date": "today"}</attribute>
+            </field>
+            <field name="date_planned" position="attributes">
+                <attribute name="widget">date_range_restrictor</attribute>
+                <attribute name="options">{"min_date": "today"}</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_order_tree_view_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.tree.view.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="delete">0</attribute>
+                <attribute name="duplicate">0</attribute>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_view_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.view.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="delete">0</attribute>
+                <attribute name="duplicate">0</attribute>
+            </form>
+        </field>
+    </record>
+
+    <data noupdate="0">
+        <record id="purchase.purchase_form_action" model="ir.actions.act_window">
+            <field name="domain">[('state', 'in', ('draft', 'sent', 'purchase', 'done'))]</field>
+        </record>
+    </data>
+</odoo>
+

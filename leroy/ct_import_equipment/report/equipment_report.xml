@@ -1,0 +1,99 @@
+<odoo>
+
+    <record id="report_equipment_label_2x7_report" model="ir.actions.report">
+        <field name="name">Equipment Label - 2x7 with Price</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ct_import_equipment.report_equipment_label_2x7</field>
+        <field name="report_file">ct_import_equipment.report_equipment_label_2x7</field>
+    </record>
+    <record id="report_equipment_label_4x12_report" model="ir.actions.report">
+        <field name="name">Equipment Label - 4x12</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ct_import_equipment.report_equipment_label_4x12</field>
+        <field name="report_file">ct_import_equipment.report_equipment_label_4x12</field>
+    </record>
+
+    <record id="report_equipment_label_4x7_report" model="ir.actions.report">
+        <field name="name">Equipment Label - 4x7 with Price</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ct_import_equipment.report_equipment_label_4x7</field>
+        <field name="report_file">ct_import_equipment.report_equipment_label_4x7</field>
+    </record>
+
+    <template id="report_equipment_label_2x7">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="padding: 4mm;">
+                    <div style="border: 1px solid rgba(201, 120, 133, 1); padding: 6px; width: 100mm; height: 40mm;">
+                        <div class="o_label_full" style="width:100mm;height:40mm;">
+                            <div class="o_label_name">
+                                <strong t-field="doc.name"/>
+                            </div>
+                            <div class="o_label_data">
+                                <div class="text-center o_label_left_column">
+                                    <span class="text-nowrap" t-field="doc.equipment_id"/>
+                                    <t t-if="doc.equipment_id">
+                                        <div t-out="doc.equipment_id"
+                                            t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:250px;height:70px'}"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_equipment_label_4x7">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="padding: 3mm;">
+                    <div class="o_label_full" style="width:80mm;height:30mm;">
+                        <div style="border: 1px solid rgba(201, 120, 133, 1); padding: 6px; width: 100mm; height: 40mm;">
+                            <div class="o_label_name">
+                                <strong t-field="doc.name"/>
+                            </div>
+                            <div class="o_label_data">
+                                <div class="text-center o_label_left_column">
+                                    <span class="text-nowrap" t-field="doc.equipment_id"/>
+                                    <t t-if="doc.equipment_id">
+                                        <div t-out="doc.equipment_id"
+                                            t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:250px;height:70px'}"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_equipment_label_4x12">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="padding: 3mm;">
+                    <div class="o_label_full" style="width:75mm;height:25mm;">
+                        <div style="border: 1px solid rgba(201, 120, 133, 1); padding: 6px; width: 100mm; height: 40mm;">
+                            <div class="o_label_name">
+                                <strong t-field="doc.name"/>
+                            </div>
+                            <div class="o_label_data">
+                                <div class="text-center o_label_left_column">
+                                    <span class="text-nowrap" t-field="doc.equipment_id"/>
+                                    <t t-if="doc.equipment_id">
+                                        <div t-out="doc.equipment_id"
+                                            t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:200px;height:60px'}"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

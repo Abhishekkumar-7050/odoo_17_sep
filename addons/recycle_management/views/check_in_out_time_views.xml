@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="check_in_out_time_view_list" model="ir.ui.view">
+         <field name="name">check.in.out.time.view.list</field>
+         <field name="model">check.in.out.time</field>
+         <field name="arch" type="xml">
+             <list string="Check In Out Time" create="false" delete="false">
+                <field name="partner_id"/>
+                <field name="check_in_date"/>
+                <field name="check_in_time"/>
+                <field name="check_out_time"/>
+             </list>
+         </field>
+    </record>
+
+    <record id="check_in_out_time_search_view" model="ir.ui.view">
+        <field name="name">check.in.out.time.search</field>
+        <field name="model">check.in.out.time</field>
+        <field name="arch" type="xml">
+            <search string="Check In Out Time">
+                <field name="partner_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_partner_id"
+                            string="Vendor"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_check_in_out_time" model="ir.actions.act_window">
+        <field name="name">Check In Out Time</field>
+        <field name="res_model">check.in.out.time</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="check_in_out_time_search_view"/>
+        <field name="context">{'search_default_group_by_partner_id': 1}</field>
+    </record>
+
+    <record id="view_res_company_inherit_extand" model="ir.ui.view">
+        <field name="name">res.company.inherit.extand</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="check_out_time" widget="timepicker"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_check_in_out_partner" model="ir.actions.act_window">
+        <field name="name">Check In and Out</field>
+        <field name="res_model">check.in.out.time</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="check_in_out_time_search_view"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('recycle_management.check_in_out_time_view_list')})
+        ]"/>
+        <field name="context">{'search_default_partner_id': active_id, 'default_partner_id': active_id}</field>
+    </record>
+
+    <record id="view_purchase_conf" model="ir.ui.view">
+        <field name="name">res.config.settings.purchase</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+             <xpath expr="//div[@id='invite_users']" position="after">
+                <div class="app_settings_block" data-string="Sorting Order" string="Sorting Order">
+                    <h2>Sorting Order</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="is_auto_create_so"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="is_auto_create_so"/>
+                                <div class="text-muted">Enable automatic creation of sorting orders.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//setting[@id='manage_purchase_agreements']" position="after">
+                <group>
+                    <setting>
+                    <field name="check_out_time" widget="timepicker" />
+                    </setting>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_check_in_out_time"
+              name="Supplier Logs"
+              parent="purchase.menu_procurement_management"
+              action="action_check_in_out_time"
+              sequence="25"/>
+</odoo>

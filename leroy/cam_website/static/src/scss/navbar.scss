@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css?family=Inter');
+
+#ces_header .nav-link {
+          font-size: 16px;
+          margin: 0 6px;
+          font-family: Plus Jakarta Sans;
+          font-weight: 500;
+          line-height: 24px;
+          letter-spacing: 0%;
+}
+#ces_header .nav-link:hover {
+  color: #2f4eff !important;
+}
+#ces_header .btn-primary {
+  background-color: #2f4eff;
+  border: none;
+}
+.nav-link-child{
+  font-size: 16px;
+  font-family: Plus Jakarta Sans;
+  font-weight: 500;
+  color: #0F161E;
+}
+.nav-link-children{
+  font-size: 14px;
+  font-family: Plus Jakarta Sans;
+  font-weight: 400;
+  color: #677489;
+}
+
+#ces_header {
+  position:fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1050;
+  background: #fff;
+}
+.mega-dropdown {
+  position: fixed !important;
+  top: 21% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 80vw !important;
+  margin: 0 auto !important;
+  border-radius: 0;
+  z-index: 1050;
+}
+.mega-dropdown .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mega-dropdown .col-md-3 {
+  flex: 0 0 calc(20% - 10px);
+  max-width: calc(20% - 10px);
+  margin-bottom: 10px;
+}

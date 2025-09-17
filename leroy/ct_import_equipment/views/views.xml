@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ct_maintenance_equipment_view_form_inherit_mrp" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.form.inherit.mrp</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="equipment_id"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="schedule"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ct_odoo_studio_equipmen_1eb764d4" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.form.inherit.mrp</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="studio_customization.odoo_studio_equipmen_1eb764d4-7e16-4d8c-a894-0e592287486a"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='studio_page_87b_1ivij52va']/group[@name='studio_group_87b']/group[@name='studio_group_87b_left']" position="inside">
+                    <field name="parts">
+                        <list string="Parts" editable="bottom">
+                            <field name="name"/>
+                            <field name="serial_no"/>
+                            <field name="partner_id"/>
+                            <field name="parts_image" widget="image"/>
+                        </list>
+                    </field>
+            </xpath>
+            <xpath expr="//page[@name='studio_page_5md_1ivnuo36c']/group[@name='studio_group_5md']" position="inside">
+                <field name="checklist_lines" widget="one2many_list">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="checklist_id" string="Name"/>
+                        <field name="is_checked"/>
+                    </list>
+                </field>
+            </xpath>
+            <xpath expr="//page[@name='studio_page_5md_1ivnuo36c']/group[@name='studio_group_5md']/group[@name='studio_group_5md_left']" position="inside">
+                <field name="check_rollers_for_wear" invisible="1"/>
+                <field name="clean_out_of_debri" invisible="1"/>
+                <field name="check_cable_for_any_fraying" invisible="1"/>
+                <field name="check_power_wires" invisible="1"/>
+                <field name="clean_battery_compartments" invisible="1"/>
+                <field name="inspect_drive_unit" invisible="1"/>
+                <field name="lubricate_mast_chains" invisible="1"/>
+                <field name="clean_and_inspect" invisible="1"/>
+                <field name="inspect_brake_pads" invisible="1"/>
+                <field name="grease_all_specified_fittings" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='studio_page_5md_1ivnuo36c']/group[@name='studio_group_5md']/group[@name='studio_group_5md_right']" position="inside">
+                <field name="tighten_all_hardware" invisible="1"/>
+                <field name="verify_mast_alignment_load" invisible="1"/>
+                <field name="free_of_corrosion_and_damage" invisible="1"/>
+                <field name="check_chain_stretch" invisible="1"/>
+                <field name="inspect_hydraulic_oil" invisible="1"/>
+                <field name="inspect_caster" invisible="1"/>
+                <field name="inspect_all_hydraulic_cylinders" invisible="1"/>
+                <field name="test_for_unusual_noises" invisible="1"/>
+                <field name="check_structural_welds" invisible="1"/>
+                <field name="inspect_operator_compartment" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pricelist_form_inherit" model="ir.ui.view">
+        <field name="name">product.pricelist.form.inherit</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+        <field name="arch" type="xml">
+        <xpath expr="//field[@name='company_id']" position="after">
+            <field name="pricelist_type"/>
+        </xpath>
+        </field>
+    </record>
+
+
+
+    <record id="maintenance_equipment_search_inherit_workcenter" model="ir.ui.view">
+<field name="name">maintenance.equipment.search.inherit.workcenter</field>
+<field name="model">maintenance.equipment</field>
+<field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+<field name="arch" type="xml">
+<xpath expr="//filter[@name='inactive']" position="before">
+<filter string="Has Workcenter" name="has_workcenter_id" domain="[('workcenter_id', '!=', False)]"/>
+</xpath>
+<xpath expr="//group" position="inside">
+<filter string="Workcenter" name="group_by_workcenter" domain="" context="{'group_by': 'workcenter_id'}"/>
+</xpath>
+</field>
+</record>
+<!--  <record id="maintenance_equipment_groupby_workcenter" model="ir.filters">
+    <field name="name">Group By Workcenter</field>
+    <field name="model_id">maintenance.equipment</field>
+    <field name="domain">[]</field>
+    <field name="user_id" eval="False"/>
+    <field name="context">{'group_by': ['workcenter_id']}</field>
+</record>
+
+
+   -->
+<!--  
+<record id="maintenance.hr_equipment_view_kanban" model="ir.actions.act_window">
+    <field name="context">{'group_by': 'workcenter_id'}</field>
+</record>  -->
+<!--  <record id="maintenance.hr_equipment_action_kanban" model="ir.actions.act_window">
+    <field name="context">{'group_by': 'workcenter_id'}</field>
+</record>  -->
+<!--  <record id="maintenance.hr_equipment_action_kanban" model="ir.actions.act_window">
+    <field name="name">Equipment Kanban</field>
+    <field name="res_model">maintenance.equipment</field>
+    <field name="view_mode">kanban,form</field>
+    <field name="context">{'group_by': 'workcenter_id'}</field>
+
+</record>  -->
+<record id="hr_equipment_action_kanban" model="ir.actions.act_window">
+<field name="name">Equipment</field>
+<field name="res_model">maintenance.equipment</field>
+<field name="view_mode">kanban,list,form</field>
+<field name="context">{'search_default_group_by_workcenter': 1}</field>
+</record>
+<menuitem id="menu_equipment_dashboard" name="Machines &amp; Tools" parent="maintenance.menu_equipment_form" action="hr_equipment_action_kanban" sequence="2"/>
+
+
+
+</odoo>

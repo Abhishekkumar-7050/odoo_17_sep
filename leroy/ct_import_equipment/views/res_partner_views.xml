@@ -1,0 +1,30 @@
+
+<odoo>
+    <record id="view_partner_form_inherit_mobile" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.mobile</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="mail.res_partner_view_form_inherit_mail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='email']" position="before">
+                <field name="customer_number" string="Customer Number"/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="tax_id_expiration_date" string="Tax ID Expiration Date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_inherit_custom" model="ir.ui.view">
+        <field name="name">res.partner.search.inherit.custom</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="customer_number"/>
+                <filter name="has_customer_number" string="Customer Number Present"
+                        domain="[('customer_number', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

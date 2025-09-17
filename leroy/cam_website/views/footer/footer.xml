@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="custom_footer_template" inherit_id="website.layout">
+        <xpath expr="//footer" position="replace">
+
+            <!-- Hero Section -->
+            <div class="container-fluid" style="margin-top:35px;" >
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">1,000+ institutions and companies work with<br/>CES to enhance their R&amp;D.</h1>
+                        <p class="hero-subtitle">Join us and make your development journey smoother!</p>
+                        <a href="#" class="btn-get-started">Get started</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Section -->
+            <footer class="custom-footer-section">
+                
+                <div class="footer-content">
+                    <div class="footter-content_div" style = "display:flex; column-gap:70px; flex;wrap;">
+                        <!-- Company Info -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="footer-logo">
+                                <img  style = "width:50%; height:100%" t-att-src ="'/cam_website/static/src/img/logo.png'" ></img>
+                            </div>
+                            <p class="footer-description">
+                                A service transformation in which no physical goods are transferred from the seller to the buyer. The benefits of such a service are held to be demonstrated by the buyer's willingness to make the exchange.
+                            </p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fa fa-facebook-f"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Company Links -->
+                        <div class="col-lg-2 col-md-6">
+                            <div class="footer-links">
+                                <h6>Company</h6>
+                                <ul>
+                                    <li><a href="#">Privacy Policy</a></li>
+                                    <li><a href="#">Terms &amp; Conditions</a></li>
+                                    <li><a href="#">FAQ</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Courses Links -->
+                        <div class="col-lg-2 col-md-6">
+                            <div class="footer-links">
+                                <h6>Courses</h6>
+                                <ul>
+                                    <li><a href="#">+44 1793-288-489</a></li>
+                                    <li><a href="#">hello@term.energy.com</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter -->
+                        <div class="col-lg-5 col-md-6">
+                            <div class="newsletter-section">
+                                <h6 class="fw-semibold text-dark mb-3">Get Update Newsletter</h6>
+                                <p class="text-muted small mb-3">Subscribe to get the latest news from us.</p>
+                                <div class="position-relative mb-3">
+                                    <input type="text" class="form-control rounded-pill ps-3 pe-5" placeholder="Search" style="border: 1px solid #e0e0e0;"/>
+                                    <i class="fa fa-search position-absolute text-muted" style="right: 15px; top: 50%; transform: translateY(-50%);"></i>
+                                </div>
+                                
+                                <div class="">
+                                    <a href="#" class="btn btn-primary rounded-circle me-2 d-inline-flex align-items-center justify-content-center social-footer-btn"><i class="fa fa-facebook-f"></i></a>
+                                    <a href="#" class="btn btn-primary rounded-circle me-2 d-inline-flex align-items-center justify-content-center social-footer-btn"><i class="fa fa-twitter"></i></a>
+                                    <a href="#" class="btn btn-primary rounded-circle d-inline-flex align-items-center justify-content-center social-footer-btn"><i class="fa fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="copyright">
+                        Copyright © 2025 Cambridge Energy Solutions
+                    </div>
+                </div>
+            </footer>
+        </xpath>
+    </template>
+</odoo>

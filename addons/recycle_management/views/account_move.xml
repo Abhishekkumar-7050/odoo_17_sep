@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_move_form_inherit_gross_yield" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.gross.yield</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <field name="incoming_gross_weight"/>
+                <field name="yield_percent"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//field[@name='quantity']" position="after">
+                <field name="gross_weight"/>
+                <field name="net_weight"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                <attribute name="readonly">('purchase_id', '==', True)</attribute>
+            </xpath>
+            <xpath expr="//div[@name='currency_div']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_register_form_inherit" model="ir.ui.view">
+        <field name="name">view.account.payment.register.form.inherit</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+        <xpath expr="//group[@name='group2']/div[@name='amount_div']/field[@name='currency_id']" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        </field>
+    </record>
+</odoo>    
+    

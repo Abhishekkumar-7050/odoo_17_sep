@@ -1,0 +1,59 @@
+<odoo>
+  <template id="vendor_checkin_page" name="Vendor Check-in Page">
+    <t t-call="website.layout">
+      <div class="container mt-4 mb-4">
+      <h2>Welcome, <t t-esc="vendor.name"/></h2>
+      <p><strong>ID No.:</strong> <t t-esc="vendor.id_no"/></p>
+      <p><strong>Email:</strong> <t t-esc="vendor.email"/></p>
+      <p><strong>WeChat No.:</strong> <t t-esc="vendor.wechat_no"/></p>
+      <p><strong>Phone No.:</strong> <t t-esc="vendor.phone"/></p>
+
+      <p>Thank you for visiting. Please click below to confirm your check-in.</p>
+
+      <form t-att-action="'/vendor/checkin/submit'" method="post">
+          <input type="hidden" name="vendor_id" t-att-value="vendor.id"/>
+          <button type="submit" class="btn btn-primary">Check In</button>
+      </form>
+      </div>
+    </t>
+  </template>
+
+  <template id="vendor_not_found" name="Vendor Not Found">
+    <t t-call="website.layout">
+      <div class="container mt-4 mb-4">
+        <h2>Vendor not found</h2>
+        <p>The QR code is invalid or the vendor was not recognized.</p>
+      </div>
+    </t>
+  </template>
+
+  <template id="vendor_checkin_thankyou" name="Vendor Checkin Thank You">
+    <t t-call="website.layout">
+        <div class="container mt-4 mb-4">
+            <h2>Thank you for checking in!</h2>
+            <p>Your check-in time has been recorded.</p>
+        </div>
+    </t>
+  </template>
+
+  <template id="vendor_already_checked_in" name="Vendor Already Exists Page">
+    <t t-call="website.layout">
+        <div class="container mt-5">
+            <div class="alert alert-warning text-center">
+                <h4>Vendor is already checked in.</h4>
+            </div>
+        </div>
+    </t>
+  </template>
+
+  <template id="vendor_already_exists_page" name="Vendor Already Exists Page">
+    <t t-call="website.layout">
+        <div class="container mt-5">
+            <div class="alert alert-warning text-center">
+                <h3>Vendor Already Exists</h3>
+                <p>You’ve already registered with this phone number.</p>
+            </div>
+        </div>
+    </t>
+  </template>
+</odoo>

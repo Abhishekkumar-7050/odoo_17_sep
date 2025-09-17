@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="quote_request_page" name="Quote Request Page">
+    <t t-call="website.layout">
+      <div class="container mt-5 mb-5">
+        <h2>Request A Quote</h2>
+        <form action="/shop/quote_request/submit" method="post" class="mt-4">
+          <div class="form-group mb-3">
+            <label for="name">Name<span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control" required="required"/>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="email">Email<span class="text-danger">*</span></label>
+            <input type="email" name="email" class="form-control" required="required"/>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="phone">Contact No<span class="text-danger">*</span></label>
+            <input type="text" name="phone" class="form-control" required="required"/>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="comment">Comment</label>
+            <textarea name="comment" class="form-control" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </form>
+      </div>
+    </t>
+  </template>
+
+  <template id="filmstrip_categories_remove_wrapper" inherit_id="website_sale.filmstrip_categories">
+    <xpath expr="//div[hasclass('o_wsale_filmstip_wrapper')]" position="replace"/>
+  </template>
+
+  <template id="products_remove_breadcrumb" inherit_id="website_sale.products">
+    <xpath expr="//t[@t-call='website_sale.products_breadcrumb']" position="replace"/>
+  </template>
+
+  <template id="coupon_form_remove" inherit_id="website_sale.coupon_form">
+    <xpath expr="//form[@name='coupon_code']" position="replace"/>
+  </template>
+
+  <template id="cart_checkout_button_to_quote" inherit_id="website_sale.navigation_buttons">
+        <xpath expr="//a[@name='website_sale_main_button']" position="replace">
+            <a role="button" name="website_sale_request_quote_button"  id="request_quote_button"
+               t-attf-class="btn btn-primary w-100 #{not website_sale_order._is_cart_ready() and 'disabled'}"
+               >
+                <span>Request to Quote</span>
+                <i class="fa fa-angle-right ms-2 fw-light"/>
+            </a>
+        </xpath>
+    </template>
+   <template id="quote_request_confirmation_page" name="Quote Request Confirmation">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="container py-5 text-center">
+                    <i class="fa fa-check-circle fa-5x text-success mb-4"/>
+                    <h1 class="display-4">Thank You for Requesting a Quote!</h1>
+                    <p class="lead">We’ve received your request and our team is reviewing the details.</p>
+                    <p class="lead">One of our representatives will get back to you shortly with a customized quote.</p>
+                    <p class="lead">We appreciate your interest and look forward to serving you!</p>
+                    <div class="mt-4">
+                        <a href="/shop" class="btn btn-primary btn-lg">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

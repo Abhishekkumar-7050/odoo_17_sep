@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="homepage_view" name="Homepage">
+    <t t-call="website.layout">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <div id="wrap" class="oe_structure oe_empty" style="overflow: hidden;">
+        <section class="s_banner pt96 pb96 o_colored_level" data-snippet="s_banner" data-name="Banner" style="background-color: rgb(238, 238, 255);">
+            <div class="container">
+                <div class="row o_grid_mode" data-row-count="10" style="row-gap: 9px;">
+                    <div class="o_grid_item o_colored_level g-col-lg-5 g-height-10 col-lg-5" data-name="Box" style="z-index: 1; grid-area: 1 / 1 / 11 / 6;">
+                        <h1 class="display-3"><strong>Your One Stop Shop for Energy R&amp;amp;D</strong></h1>
+                        <p class="lead"><br/>A growing range of consumables and tools.</p>
+                        <p>
+                            <a class="btn btn-lg btn-primary" href="/contactus">Request a Demo</a>
+                            <br/>
+                        </p>
+                    </div>
+                    
+                        <div class="o_grid_item o_grid_item_image o_colored_level g-col-lg-3 g-height-5 col-lg-3" style="z-index: 3; grid-area: 1 / 10 / 6 / 13; --grid-item-padding-x: 10px; --grid-item-padding-y: 10px; border-radius: 15px;">
+                            <img t-att-src="'/cam_website/static/src/img/main_page_img.png'" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/png" data-original-id="762" data-original-src="/web/image/762-62975fd8/Group%20427320838.png" data-mimetype-before-conversion="image/png" loading="lazy" style="border-radius: 15px;"/>
+                        </div>
+                        <div class="icon-circle" style="z-index: 2;">
+                            <img t-att-src="'/cam_website/static/src/img/Group 427320837.png'" alt="Icon" class="main-image" style="margin-left: 210px; margin-top: -58px;" loading="lazy"/>
+                        </div>
+                        <div class="o_grid_item o_grid_item_image o_colored_level g-height-5 g-col-lg-3 col-lg-3" style="grid-area: 1 / 7 / 6 / 10; --grid-item-padding-y: 10px; --grid-item-padding-x: 10px; border-radius: 15px;">
+                        <div class="content-wrapper" style="padding:10px;">
+                            <img t-att-src="'/cam_website/static/src/img/main_page_curve.png'" alt="Battery" class="img img-fluid o_we_custom_image" data-mimetype="image/png" data-original-id="761" data-original-src="/web/image/761-f2560dcf/Rectangle%2023805%20%281%29.png" data-mimetype-before-conversion="image/png" loading="lazy" style="border-radius: 15px;"/>
+                        </div>
+                        </div>
+
+                    <div class="o_grid_item o_grid_item_image o_colored_level bg-white g-col-lg-6 g-height-5 col-lg-6" style="z-index: 4; --grid-item-padding-y: 10px; --grid-item-padding-x: 10px; border-radius: 15px; grid-area: 6 / 7 / 11 / 13;  clip-path: inset(0 0 0 15px round 15px);">
+                        <img t-att-src="'/cam_website/static/src/img/main_page_machine.png'" alt="" class="img img-fluid o_we_custom_image" loading="lazy" style="border-radius: 15px;"/>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        <section class="categories-section">
+            <div class="container">
+                <h2 class="our-categories">Our Categories</h2>
+                <div class="categories">
+                    <t t-foreach="categories[:6]" t-as="cat">
+                        <div class="category-card" onclick="selectCard(this)">
+                            <img t-att-src="'/cam_website/static/src/img/Icons.png'" alt="icon"/>
+                            <h3 class="category-title"><t t-esc="cat.name"/></h3>
+                            <a href="#">Know More →</a>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </section>
+        <section class="s_product_list pt64 pb64 o_colored_level" data-snippet="s_product_list" data-name="Items" style="background-color: #EEEEFF;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="new-product">New Product Arrivals</h2>
+                        <div class="carousel-controls" style="display: inline-flex;">
+                            <button class="arrow-btn" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">←</button>
+                            <button class="arrow-btn" type="button" data-bs-target="#productCarousel" data-bs-slide="next">→</button>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Carousel -->
+                <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+
+                        <t t-foreach="range(0, len(products), 4)" t-as="i">
+                        <div t-attf-class="carousel-item #{'active' if i == 0 else ''}">
+
+                                <div class="row">
+                                    <t t-foreach="products[i:i+4]" t-as="product">
+                                        <div class="col-lg-3 col-6">
+                                            <div class="card h-100">
+                                                <!-- Product Image -->
+                                                <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
+                                                    class="card-img-top" alt="Product Image" loading="lazy"/>
+
+                                                <!-- Product Body -->
+                                                <div class="card-body text-start">
+                                                    <h5 class="card-title text-primary" style="font-size: 16px; margin-bottom: 8px; text-align: left;">
+                                                        <t t-esc="product.name"/>
+                                                    </h5>
+                                                    <p class="card-text" style="font-size: 22px; margin: 0; text-align: left;">
+                                                        <t t-esc="product.description or ''"/>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="s_banner pt96 pb96 o_colored_level" data-snippet="s_banner" data-name="Banner">
+            <div class="container">
+                <div class="row o_grid_mode" data-row-count="10">
+                <!-- Left Content -->
+                <div class="o_grid_item o_colored_level g-col-lg-7 g-height-9 col-lg-7" 
+                    data-name="Box" 
+                    style="z-index: 1; grid-area: 2 / 1 / 11 / 8;">
+                    
+                    <!-- Headings -->
+                    <h1 class=".about-us mb-1" style="margin-bottom: 0.5rem !important;">
+                        <span style="font-size: 2.25rem; font-weight: bold; color: rgb(51, 51, 204);">
+                            About Us
+                        </span>
+                    </h1>
+                    <h1 class=".about-us-subtitle" style="margin-bottom: 0.5rem !important;">
+                        <span style="font-size: 2.25rem; font-weight: bold;">
+                            From Researchers for Researchers
+                        </span>
+                    </h1>
+                    <h1 class=".about-us-subtitle" style="margin-bottom: 1rem !important;">
+                        <span style="font-size: 2.25rem; font-weight: bold;">
+                            Since 2014
+                        </span>
+                    </h1>
+
+                    <!-- Paragraph -->
+                    <p class="lead mb-3">
+                        We've been there and even have scale up experience. 
+                        Benefit from first hand support that makes sense
+                    </p>
+
+                    <!-- Two Feature Boxes -->
+                    <div class="row mt-2 ms-n2" style="margin-top: -10px; margin-left: -30px;">
+                        <!-- Box 1 -->
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start p-3 border rounded shadow-sm bg-white h-100">
+                                <div class="me-3">
+                                    <div class="d-flex align-items-center justify-content-center rounded-circle " 
+                                        style="width: 40px; height: 40px; background-color: #333CCC; overflow: hidden;">
+                                        <img src="cam_website/static/src/img/explore_nearby.png" 
+                                            alt="Icon 1" 
+                                            style="width: 24px; height: 24px; object-fit: contain;"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Passion Meets Exploration</h6>
+                                    <p class="mb-0 text-muted">Explore the world with us and embark on unforgettable journeys.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box 2 -->
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start p-3 border rounded shadow-sm bg-white h-100">
+                                <div class="me-3">
+                                    <div class="d-flex align-items-center justify-content-center rounded-circle" 
+                                        style="width: 40px; height: 40px; background-color: #333CCC; overflow: hidden;">
+                                        <img src="cam_website/static/src/img/travel_explore.png" 
+                                            alt="Icon 2" 
+                                            style="width: 24px; height: 24px; object-fit: contain;"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Embracing Global Wanderlust</h6>
+                                    <p class="mb-0 text-muted">Explore the world with us and embark on unforgettable adventures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_grid_item o_colored_level g-col-lg-5 g-height-9 col-lg-5 d-flex align-items-center justify-content-center"
+                    style="grid-area: 2 / 8 / 11 / 13; position: relative;">
+                    <div style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #eef1ff; z-index: 0;">
+                    </div>    
+                    <div class="d-flex align-items-center ab-img" style="z-index: 2; gap: 15px;">
+                        <div>
+                            <img src="cam_website/static/src/img/Group 427320838.png" 
+                                alt="img1" 
+                                class="img o_we_custom_image" 
+                                style="border-radius: 5px; width: 180px; height: 300px;"/>
+                        </div>
+                        <div class="d-flex flex-column justify-content-center" style="gap: 15px;">
+                            <img src="cam_website/static/src/img/2d11de4186bd2c6dc34929da670ba40f59017dbb.png" 
+                                alt="img2" 
+                                class="img o_we_custom_image" 
+                                style="border-radius: 5px; width: 160px; height:140px;"/>
+
+                            <img src="cam_website/static/src/img/e166a73e2fd19d005e12174722c40ae715829fb9 (1).png" 
+                                alt="img3" 
+                                class="img o_we_custom_image" 
+                                style="border-radius: 5px; width: 160px; height:140px;"/>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        </div>
+            <script>
+        function selectCard(card) {
+        document.querySelectorAll(".category-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        }
+        </script>
+
+    <section class="features-section">
+        <div class="container">
+            <div class="row justify-content-center gy-5">
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="feature-item d-flex align-items-center">
+                        <div>
+                             <img src="cam_website/static/src/img/worldwide_shipment_icon.png" 
+                                alt="Icon 1" style="width: 100%; height: 100%;"
+                                />
+                        </div>
+                        <div class="feature-text">
+                            <h5 class="feature-title">Worldwide shipment</h5>
+                            <p class="feature-description">Global customer base. We'll deliver no matter where!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="feature-item d-flex align-items-center">
+                       <div>
+                             <img src="cam_website/static/src/img/Customized_service_icon.png" 
+                                alt="Icon 1" style="width: 90%; height: 90%;"
+                                />
+                        </div>
+                        <div class="feature-text">
+                            <h5 class="feature-title">Customized service</h5>
+                            <p class="feature-description">Flexible Service, adapted to your needs!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="feature-item d-flex align-items-center">
+                        <div>
+                            <img src="cam_website/static/src/img/Fair_pricing_icon.png" 
+                                alt="Icon 1" style="width: 100%; height: 100%;"
+                                />
+                        </div>
+                        <div class="feature-text">
+                            <h5 class="feature-title">Fair Pricing</h5>
+                            <p class="feature-description">Simple, competitive and fair pricing, no quirks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </t>
+  </template>
+</odoo>

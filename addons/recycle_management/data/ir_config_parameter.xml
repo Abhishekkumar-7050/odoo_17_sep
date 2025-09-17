@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sorting_order_bin" model="ir.config_parameter">
+        <field name="key">recycle_management.bin_lines</field>
+        <field name="value">4</field>
+    </record>
+</odoo>

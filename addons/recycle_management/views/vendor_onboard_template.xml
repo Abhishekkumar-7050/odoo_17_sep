@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vendor_onboard_tmpl_view_form" name="Vendor Form">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section id='vendor_onboard_sign_up_form_section' class="col-md-8 p-4" style="	border-radius: 0.5rem;box-shadow: 0 0 10px rgb(1 1 1 / 50%);
+                margin: 64px auto;box-shadow: 0 0 10px rgba(0.5,0.5,0.5,0.5);">
+                    <div class='container'>
+                        <div class="text-center">
+                            <h3 style="color:brown;
+                        text-align:center;
+                        font-weight:bold;
+                        margin-bottom:1rem;">Vendor Onboarding Form
+                            </h3>
+                        </div>
+                        <div id="form_message"  class="mt-3"/>
+
+                        <t t-if="quote_msg and quote_msg.get('success', False)">
+                            <div class="alert alert-success" style='margin-top: 22px;'>
+                                <i class="fa fa-thumbs-up"/>
+                                <strong>Success!</strong>
+                                <span t-esc="quote_msg.get('success', False)"/>
+                            </div>
+                        </t>
+
+                        
+                        <form id="form" name="vendor_registration" action="/website/vendor-registration" method="POST"
+                        enctype="multipart/form-data"
+                        data-success-mode="redirect" data-success-page="/vendor-thank-you"
+                        style="gap:20px;display:flex;flex-direction:column;">
+
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <div class="form-group" style="mt-2">
+                            <label for="name"><b>Name <span class="text-danger">*</span></b></label>
+                            <input type="text" class="form-control s_website_form_input" name="name" placeholder="Enter Your Name" required="required"  pattern="^[\p{L}\s\-']+$"/>
+                        </div>
+
+                        <div class="form-group" style="mt-2">
+                            <label for="company_name"><b>Company Name (if any)</b></label>
+                            <input type="text" class="form-control s_website_form_input" name="company_name" placeholder="Enter Company Name"/>
+                        </div>
+
+                        <div class="form-group" style="mt-2">
+                            <label for="email_to"><b>Email</b></label>
+                            <input type="email" class="form-control s_website_form_input" name="email_to" placeholder="Enter Email Address" required="required" pattern=".*\..*"/>
+                        </div>
+
+                        <div class="form-group" style="mt-2">
+                            <label for="wechat_no"><b>WeChat No.<span class="text-danger">*</span></b></label>
+                            <input type="text" class="form-control s_website_form_input" name="wechat_no" placeholder="Enter WeChat Number" required="required" pattern=".{6,20}"/>
+                        </div>
+
+                        <div class="form-group" style="mt-2">
+                            <label for="phone_no"><b>Phone No. <span class="text-danger">*</span></b></label>
+                            <input type="text" class="form-control s_website_form_input" name="phone_no" placeholder="Enter Phone Number" required="required" pattern="[0-9]{10}"/>
+                        </div>
+
+                        <div class="pt40 pb32 text-center">
+                            <button class="btn btn-primary s_website_form_send"
+                                    style="background-color: #714B67; font-weight: bold; border: none; padding: 0.375rem 1rem; border-radius: 0.4rem;"
+                                    onmouseover="this.style.backgroundColor='green'"
+                                    onmouseout="this.style.backgroundColor='#714B67'" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                    </div>
+                </section>
+            </div>
+            <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function () {
+                const form = document.getElementById('form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        const submitButton = form.querySelector('[type="submit"]');
+                        if (submitButton) {
+                            submitButton.disabled = true;
+                            submitButton.innerText = 'Submitting...';
+                        }
+                    });
+                }
+            });
+        </script>
+        </t>
+    </template>
+
+    <template id="vendor_onboard_success_tmpl" name="Vendor Registration">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_text_block pt40 pb40 o_colored_level" data-snippet="s_text_block">
+                    <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-12 col-xl-12 me-lg-auto">
+                                <span class="d-block fa fa-4x fa-thumbs-up mx-auto rounded-circle bg-primary"/>
+                                <br/>
+                                <h1 class="text-center">Thank You!</h1>
+                                <h2 class="text-center">Vendor registration request completed successfully
+                                </h2>
+                                <div class="pb16 pt16 s_hr" data-snippet="s_hr" data-name="Separator">
+                                    <hr class="mx-auto border-top w-50 border-dark text-center"/>
+                                </div>
+                                <h5 class="text-center">
+                                    <span class="fa fa-check-circle"/>
+                                    <span>Thank You for submitting your interest, our team will get right on it
+                                        !
+                                    </span>
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

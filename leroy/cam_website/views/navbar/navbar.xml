@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="custom_header" inherit_id="website.layout" name="Custom Header with CES Navbar">
+    <xpath expr="//header" position="replace">
+      <header id="ces_header" class="o_header_standard shadow-sm">
+        <div class="ces_header">
+          <div class="d-flex align-items-center justify-content-between;" style="background-color:white;">
+            
+            <!-- Logo -->
+            <a href="/" class="d-flex align-items-center" style="margin-left: 114px;">
+              <img t-att-src="'/cam_website/static/src/img/logo.png'"  alt="CES Logo" style="height:45px;"/>
+            </a>
+            
+            <!-- Main Nav -->
+            <nav class="flex-grow-1 mx-4 py-4">
+              <ul class="nav justify-content-center fw-semibold mb-0">
+                <li class="nav-item"><a href="/" class="nav-link text-dark">Home</a></li>
+                <li class="nav-item"><a href="/customize" class="nav-link text-dark">Customize your Product</a></li>
+                <li class="nav-item"><a href="/about" class="nav-link text-dark">About us</a></li>
+              </ul>
+            </nav>
+            
+            <!-- Right Section -->
+            <div class="d-flex align-items-center gap-3" style="margin-right: 128px;">
+              
+              <!-- Phone -->
+              <a href="tel:+441223298499" class="text-primary fw-bold d-flex align-items-center">
+                <i class="fa fa-phone me-1"></i> +44 1223–298–499
+              </a>
+              
+              <!-- Cart -->
+              <a href="/shop/cart" class="text-dark">
+                <div class="d-flex align-items-center justify-content-center rounded-circle" 
+                     style="width: 40px; height: 40px; background-color: #333CCC; overflow: hidden;">
+                  <img t-att-src="'/cam_website/static/src/img/cart-outline.png'" 
+                       alt="Cart" 
+                       style="width: 24px; height: 24px; object-fit: contain;"/>
+                </div>
+              </a>
+              
+              <!-- Account -->
+              <a href="/web/login" class="text-dark">
+                <div class="d-flex align-items-center justify-content-center rounded-circle" 
+                     style="width: 40px; height: 40px; background-color: #333CCC; overflow: hidden;">
+                  <img t-att-src="'/cam_website/static/src/img/person-outline.png'" 
+                       alt="Account" 
+                       style="width: 24px; height: 24px; object-fit: contain;"/>
+                </div>
+              </a>
+              
+              <!-- Contact Us Button -->
+              <a href="/contactus" class="btn btn-primary rounded-pill px-4 fw-semibold" 
+                 style="background-color: #333CCC; border: none;">
+                Contact Us
+              </a>
+            </div>
+          </div>
+          
+          <!-- Secondary Navbar -->
+          <div>
+            <nav class="d-flex align-items-center justify-content-center flex-wrap"
+                 style="background-color: #EEEEFF; padding: 0 20px;">
+              
+              <!-- Wrapper: Menu + Search -->
+              <div class="d-flex align-items-center gap-4 flex-wrap">
+                
+                <!-- Menu -->
+                <ul class="nav fw-semibold mb-0 flex-nowrap justify-content-center"
+                    style="padding-top:1%; padding-bottom:1%; white-space: nowrap;">
+                  <t t-foreach="category_tree and category_tree[:7] or []" t-as="parent">
+                    <li class="nav-item dropdown" style="flex: 0 0 auto;">
+                      
+                      <!-- Parent with children -->
+                      <a t-if="parent['children']" 
+                         t-att-href="'/shop?category=%s' % parent['id']" 
+                         class="nav-link dropdown-toggle text-dark" 
+                         data-bs-toggle="dropdown">
+                        <t t-esc="parent['name']"/>
+                      </a>
+                      
+                      <!-- Parent without children -->
+                      <a t-if="not parent['children']" 
+                         t-att-href="'/shop?category=%s' % parent['id']" 
+                         class="nav-link text-dark">
+                        <t t-esc="parent['name']"/>
+                      </a>
+                      
+                      <!-- Dropdown for children -->
+                      <t t-if="parent['children']">
+                        <ul class="dropdown-menu mega-dropdown p-4 shadow border-0 rounded-4" 
+                            style="width:80vw; left:0; right:0; margin-top:0;">
+                          <div class="row">
+                            <t t-foreach="parent['children']" t-as="child">
+                              <div class="col-md-3 mb-3">
+                                <h6 class="nav-link-child mb-2">
+                                  <a t-att-href="'/shop?category=%s' % child['id']" 
+                                     class="text-dark text-decoration-none">
+                                    <t t-esc="child['name']"/>
+                                  </a>
+                                </h6>
+                                <t t-if="child['children']">
+                                  <t t-foreach="child['children']" t-as="subchild">
+                                    <a class="nav-link-children dropdown-item" 
+                                       t-att-href="'/shop?category=%s' % subchild['id']">
+                                      <t t-esc="subchild['name']"/>
+                                    </a>
+                                  </t>
+                                </t>
+                              </div>
+                            </t>
+                          </div>
+                        </ul>
+                      </t>
+                    </li>
+                  </t>
+                </ul>
+                
+                <!-- Search box -->
+                <form method="get" action="/shop" class="d-none d-md-block">
+                  <div style="position: relative; min-width: 200px; max-width: 250px; width: 100%;">
+                    <i class="fa fa-search" 
+                       style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: black;"></i>
+                    <input type="text" name="search" 
+                           class="form-control form-control-sm rounded-pill ps-4" 
+                           placeholder="Search" 
+                           style="padding-left: 35px;"/>
+                  </div>
+                </form>
+                
+              </div>
+            </nav>
+          </div>
+          
+        </div>
+      </header>
+    </xpath>
+  </template>
+</odoo>

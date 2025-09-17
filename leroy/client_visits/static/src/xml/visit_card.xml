@@ -1,0 +1,111 @@
+<templates>
+            <t t-name="client_visits.client_map_template">
+              <div id="client-map-wrapper"
+                   style="height: 100%; display: flex; font-family: 'Segoe UI', sans-serif; overflow: hidden; position: relative;">
+                
+                <!-- Sidebar -->
+                <div id="client-list"
+                     style="width: 280px; background: #f4f4f4; padding: 20px; border-right: 1px solid #ccc; overflow-y: auto;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="font-size: 18px; margin: 0;">Clients</h2>
+                    <button id="toggle-client-list"
+                            style="border: none; background: none; font-size: 18px; cursor: pointer;">▼</button>
+                  </div>
+                  <ul id="client-names" style="list-style: none; padding: 0; margin-top: 10px;"></ul>
+                </div>
+          
+                <!-- Map -->
+                <div id="client-map" style="flex: 1; height: 100%; position: relative;"></div>
+          
+                <t t-if="state.selectedClient">
+                        <div class="client-modal" style="position: absolute; top: 80px; left: 50%;  transform: translateX(-50%); background: #ffffff;
+                            padding: 24px;
+                            border-radius: 12px;
+                            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+                            z-index: 9999;
+                            min-width: 320px;
+                            max-width: 90%;
+                            font-family: 'Segoe UI', sans-serif;
+                        ">
+                          <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 20px; color: #333; text-align: center;">
+                            <t t-esc="state.selectedClient.name"/>
+                          </h3>
+                          <p style="
+                              font-size: 14px;
+                              color: #555;
+                              margin-bottom: 20px;
+                              text-align: center;
+                          ">
+                            <t t-esc="state.selectedClient.address or 'No address available'"/>
+                          </p>
+                      
+                          <div style="
+                              display: flex;
+                              flex-wrap: wrap;
+                              justify-content: center;
+                              gap: 10px;
+                              margin-bottom: 12px;
+                          ">
+                            <button t-on-click="openClient" style="background-color: #714B67;
+                                color: #fff;
+                                border: none;
+                                padding: 8px 14px;
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 14px;
+                                transition: background-color 0.3s;
+                            ">Open</button>
+                      
+                            <button t-on-click="navigateClient" style="
+                                background-color: #714B67;
+                                color: #fff;
+                                border: none;
+                                padding: 8px 14px;
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 14px;
+                                transition: background-color 0.3s;
+                            ">Navigate</button>
+                      
+                            <button t-on-click="checkInClient" style="background-color: #714B67;
+                                color: #fff;
+                                border: none;
+                                padding: 8px 14px;
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 14px;
+                                transition: background-color 0.3s;
+                            ">Check In</button>
+
+                            <button t-on-click="checkOutClient" style="background-color: #714B67; 
+                                color: #fff;
+                                border: none;
+                                padding: 8px 14px;
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 14px;
+                                transition: background-color 0.3s;">Check Out</button>
+
+          
+                          </div>
+                      
+                          <div style="text-align: center;">
+                            <button t-on-click="closePopup" style="
+                                background-color: #ccc;
+                                color: #333;
+                                border: none;
+                                padding: 8px 14px;
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 14px;
+                                transition: background-color 0.3s;
+                            ">Close</button>
+                          </div>
+                        </div>
+                      </t>
+   
+                </div>
+                </t>
+            
+</templates>
+          

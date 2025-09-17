@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template inherit_id="website.homepage" id="custom_homepage">
+        <xpath expr="." position="replace">
+            <t t-call="cam_website.homepage_view"/>
+            <t t-call="cam_website.custom_header"/>
+            <t t-call="cam_website.custom_footer_template"/>
+        </xpath>
+    </template>
+</odoo>

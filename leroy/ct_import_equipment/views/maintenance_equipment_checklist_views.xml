@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_maintenance_equipment_checklist_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.checklist.form</field>
+        <field name="model">maintenance.equipment.checklist.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Checklist">
+                <sheet>
+                    <group>
+                        <field name="equipment_id"/>
+                    </group>
+                    <group>
+                        <field name="checklist_ids" widget="many2many_tags" options="{'no_create': False}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_maintenance_equipment_checklist_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.checklist.configuration.list</field>
+        <field name="model">maintenance.equipment.checklist.configuration</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Checklists">
+                <field name="equipment_id"/>
+                <field name="checklist_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_maintenance_equipment_checklist" model="ir.actions.act_window">
+        <field name="name">Equipment Checklists</field>
+        <field name="res_model">maintenance.equipment.checklist.configuration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_maintenance_equipment_checklist" 
+              name="Equipment Checklists"
+              parent="maintenance.menu_maintenance_configuration" 
+              action="action_maintenance_equipment_checklist" 
+              sequence="10"/>
+</odoo>

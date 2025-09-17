@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_sorting_order" model="ir.sequence">
+        <field name="name">Sorting Order</field>
+        <field name="code">sorting.order</field>
+        <field name="prefix">SOR/%(year)s/</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="implementation">standard</field>
+    </record>
+</odoo>

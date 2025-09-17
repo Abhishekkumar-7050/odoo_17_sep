@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+ <record id="view_payment_provider_form_inherit_tap" model="ir.ui.view">
+    <field name="name">payment.provider.form.inherit.tap</field>
+    <field name="model">payment.provider</field>
+    <field name="inherit_id" ref="payment.payment_provider_form"/> <!-- Use correct external ID -->
+    <field name="arch" type="xml">
+        <xpath expr="//notebook/page[@name='credentials']" position="inside">
+            <group string="Tap Settings" invisible= "code != 'tap'">
+                <field name="tap_secret_key"/>
+                <!-- <field name="tap_publishable_key"/> -->
+                <!-- <field name="tap_encryption_key"/> -->
+                <button name="action_test_tap_connection"
+                        type="object"
+                        string="Connect"
+                        class="btn btn-primary"
+                        context="{'default_code': 'tap'}"
+                        invisible= "code != 'tap'"
+                        />
+            </group>
+             
+                
+        
+
+
+        </xpath>
+    </field>
+</record>
+
+
+    <!-- OPTIONAL: Add Tap icon to Kanban -->
+    <!-- <record id="view_payment_provider_kanban_inherit_tap" model="ir.ui.view">
+        <field name="name">payment.provider.kanban.inherit.tap</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class, 'o_kanban_image')]//img" position="after">
+                <t t-if="record.code.raw_value == 'tap'">
+                    <img t-att-src="'/your_module/static/src/img/tap_icon.png'" alt="Tap Icon" width="48" height="48"/>
+                </t>
+            </xpath>
+        </field>
+    </record> -->
+
+</odoo>

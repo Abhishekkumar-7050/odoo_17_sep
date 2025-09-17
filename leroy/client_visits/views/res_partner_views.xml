@@ -1,0 +1,23 @@
+<odoo>
+            <record id="view_partner_form_inherit_sales_visit" model="ir.ui.view">
+                <field name="name">res.partner.form.sales.visit</field>
+                <field name="model">res.partner</field>
+                <field name="inherit_id" ref="base.view_partner_form"/>
+                <field name="arch" type="xml">
+                   <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="inside">
+                        <field name="track_location"/>
+                        <field name="need_visit"/>
+                    </xpath>
+        
+                    <xpath expr="//field[@name='category_id']" position="after">
+                        <field name="lat"/>
+                        <field name="lng"/>
+                    </xpath>
+                </field>
+            </record>   
+</odoo>
+
+
+        
+        
+        

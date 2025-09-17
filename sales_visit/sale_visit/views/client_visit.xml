@@ -1,0 +1,24 @@
+<odoo>
+  <record id="view_res_partner_map_simple" model="ir.ui.view">
+    <field name="name">res.partner.map.simple</field>
+    <field name="model">res.partner</field>
+    <field name="arch" type="xml">
+        <map>
+            <field name="name"/>
+        </map>
+    </field>
+</record>
+
+<record id="action_res_partner_map" model="ir.actions.act_window">
+    <field name="name">Partners Map</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">map</field>
+    <field name="view_id" ref="view_res_partner_map_simple"/>
+</record>
+
+<menuitem id="menu_res_partner_map"
+          name="Partners Map"
+          parent="client_visit_id_main"
+          action="action_res_partner_map"/>
+
+</odoo>

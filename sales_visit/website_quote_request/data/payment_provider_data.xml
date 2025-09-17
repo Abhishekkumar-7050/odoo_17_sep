@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <record id="payment_method_request_quote" model="payment.method">
+    <field name="name">Request for Quotation</field>
+    <field name="code">request_quote</field>
+    </record>
+
+
+    <record id="payment_provider_square" model="payment.provider">
+    <field name="name">Request to Quote</field>
+    <field name="code">rqt</field>
+    <field name="payment_method_ids"
+           eval="[Command.set([ref('website_quote_request.payment_method_request_quote')])]"
+    />
+</record>
+   
+    </data>
+</odoo>

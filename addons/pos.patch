@@ -1,0 +1,91 @@
+diff --git a/pos_report_customization/__init__.py b/pos_report_customization/__init__.py
+index 322b8cf..183e277 100644
+--- a/pos_report_customization/__init__.py
++++ b/pos_report_customization/__init__.py
+@@ -1,3 +1,4 @@
+ 
++from . import models
+ from . import wizard
+ from . import report
+\ No newline at end of file
+diff --git a/pos_report_customization/report/pos_driver_receipt.py b/pos_report_customization/report/pos_driver_receipt.py
+index b13a609..a155c4f 100644
+--- a/pos_report_customization/report/pos_driver_receipt.py
++++ b/pos_report_customization/report/pos_driver_receipt.py
+@@ -12,6 +12,7 @@ class DriverReport(models.AbstractModel):
+             raise ValueError("Driver name is required")
+ 
+         driver_name = data['driver_name']
++        pos_id = data['pos_id']
+ 
+         # Get today's date in user's timezone (no UTC conversion)
+         today = fields.Date.context_today(self)
+@@ -23,6 +24,7 @@ class DriverReport(models.AbstractModel):
+             ('date_order', '>=', fields.Datetime.to_string(start_datetime)),
+             ('date_order', '<=', fields.Datetime.to_string(end_datetime)),
+             ('state', 'in', ['paid', 'invoiced', 'done']),
++            ('config_id','=',pos_id),
+         ]
+ 
+         orders = self.env['pos.order'].search(domain)
+diff --git a/pos_report_customization/report/pos_waiter_receipt.py b/pos_report_customization/report/pos_waiter_receipt.py
+index d053e0c..6390fd8 100644
+--- a/pos_report_customization/report/pos_waiter_receipt.py
++++ b/pos_report_customization/report/pos_waiter_receipt.py
+@@ -12,6 +12,7 @@ class WaiterReport(models.AbstractModel):
+             raise ValueError("Cashier name is required")
+         
+         cashier_name = data['cashier_name']
++        pos_id = data['pos_id']
+         employee = self.env['hr.employee'].search([('name', '=', cashier_name)], limit=1)
+         if not employee:
+             raise ValueError(f"No employee found with name '{cashier_name}'")
+@@ -25,6 +26,7 @@ class WaiterReport(models.AbstractModel):
+             ('date_order', '>=', fields.Datetime.to_string(start_datetime)),
+             ('date_order', '<=', fields.Datetime.to_string(end_datetime)),
+             ('state', '!=', 'cancel'),
++            ('config_id','=',pos_id),
+         ]
+         orders = self.env['pos.order'].search(domain)
+ 
+diff --git a/pos_report_customization/static/src/overrides/navbar_driver_report.js b/pos_report_customization/static/src/overrides/navbar_driver_report.js
+index 0444fd4..bc260f6 100644
+--- a/pos_report_customization/static/src/overrides/navbar_driver_report.js
++++ b/pos_report_customization/static/src/overrides/navbar_driver_report.js
+@@ -33,11 +33,11 @@ patch(Navbar.prototype, {
+             console.warn("No cashier selected.");
+             return;
+         }
+-
++        const posId = this.pos.config.id;
+         const reportData = await this.pos.data.call(
+             "pos_report_customization.pos_waiter_receipt_template",
+             "get_report_values",
+-            [[], { cashier_name: cashierName }]
++            [[], { cashier_name: cashierName, pos_id: posId }]
+         );
+ 
+         if (reportData.error) {
+@@ -53,7 +53,7 @@ patch(Navbar.prototype, {
+             formatCurrency,
+             formatFloat,
+         });
+-//        document.body.appendChild(receiptEl);
++        document.body.appendChild(receiptEl);
+         const { successful, message } = await this.hardwareProxy.printer.printReceipt(receiptEl);
+ 
+         if (!successful) {
+@@ -81,11 +81,11 @@ patch(Navbar.prototype, {
+             console.warn("No driver selected.");
+             return;
+         }
+-
++        const posId = this.pos.config.id;
+         const reportData = await this.pos.data.call(
+             "pos_report_customization.pos_driver_receipt_template",
+             "get_report_values",
+-            [[], { driver_name: driverName }]
++            [[], { driver_name: driverName, pos_id: posId}]
+         );
+ 
+         if (reportData.error) {

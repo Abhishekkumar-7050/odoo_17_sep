@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+check_in_out_time,access_check_in_out_time,model_check_in_out_time,base.group_user,1,1,1,1
+access_sorting_order,access_sorting_order,model_sorting_order,,1,1,1,1
+access_sorting_product,access_sorting_product,model_sorting_product,,1,1,1,1

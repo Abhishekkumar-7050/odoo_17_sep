@@ -1,0 +1,16 @@
+<odoo> 
+    <record id="view_users_form_inherit_location" model="ir.ui.view">
+            <field name="name">res.users.form.inherit.location</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='signature']" position="after">
+                    <group string="Live Location">
+                        <field name="live_latitude"/>
+                        <field name="live_longitude"/>
+                    </group>
+                </xpath>
+            </field>
+    </record>
+        
+</odoo>

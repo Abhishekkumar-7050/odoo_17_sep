@@ -1,0 +1,953 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* recycle_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20250401\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-06 12:41+0000\n"
+"PO-Revision-Date: 2025-06-06 12:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "<b>Company Name (if any)</b>"
+msgstr "<b>公司名称（如有）</b>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "<b>Email</b>"
+msgstr "电子邮件"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "<b>Name <span class=\"text-danger\">*</span></b>"
+msgstr "<b>姓名 <span class=\"text-danger\">*</span></b>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "<b>Phone No. <span class=\"text-danger\">*</span></b>"
+msgstr "<b> 手机号 <span class=\"text-danger\">*</span></b>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "<b>WeChat No.<span class=\"text-danger\">*</span></b>"
+msgstr "微信号码"
+
+#. module: recycle_management
+#: model:mail.template,body_html:recycle_management.vendor_registration_mail_template
+msgid ""
+"<div>\n"
+"                    <p>Dear\n"
+"                    <t t-out=\"object.name or 'Recipient'\"/>,\n"
+"                    </p>\n"
+"                    <p>We’re excited to invite you to complete your vendor registration with us. To make the process smooth and efficient, we’ve shared a QR code along with this email. \n"
+"                    Simply scan the QR code using your mobile device to proceed with the check in procedures.</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>尊敬的\n"
+"                    <t t-out=\"object.name or '收件人'\"/>,\n"
+"                    </p>\n"
+"                    <p>我们诚挚邀请您完成供应商注册。为方便高效地完成流程，我们已随邮件附上二维码。\n"
+"                    请使用您的移动设备扫描二维码，继续签到流程。</p>\n"
+"                </div>\n"
+"            "
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid ""
+"<i class=\"fa fa-thumbs-up\"/>\n"
+"                                <strong>Success!</strong>"
+msgstr ""
+"<i class=\"fa fa-thumbs-up\"/>\n"
+"                                <strong>成功！</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_registration_success_ir_ui_view
+msgid ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                            <span>Thank You for submitting your interest, our team will get right on it\n"
+"                                                !\n"
+"                                            </span>"
+msgstr ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                            <span>感谢您提交您的意向，我们的团队会尽快处理！\n"
+"                                            </span>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_success_tmpl
+msgid ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                    <span>Thank You for submitting your interest, our team will get right on it\n"
+"                                        !\n"
+"                                    </span>"
+msgstr ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                    <span>感谢您提交您的意向，我们的团队会尽快处理！\n"
+"                                    </span>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "<strong>Company:</strong>"
+msgstr "<strong>公司：</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "<strong>Email:</strong>"
+msgstr "<strong>电子邮箱：</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "<strong>ID No.:</strong>"
+msgstr "<strong>身份证号：</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "<strong>Phone No.:</strong>"
+msgstr "<strong>手机号：</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "<strong>WeChat No.:</strong>"
+msgstr "<strong>微信号：</strong>"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "Check In"
+msgstr "签到"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__check_in_time
+msgid "Check In Date Time"
+msgstr "签到日期时间"
+
+#. module: recycle_management
+#: model:ir.actions.act_window,name:recycle_management.action_check_in_out_time
+#: model:ir.model,name:recycle_management.model_check_in_out_time
+#: model_terms:ir.ui.view,arch_db:recycle_management.check_in_out_time_view_list
+msgid "Check In Out Time"
+msgstr "签到签退时间"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.res_partner_view_form_inherit_empezar
+msgid "Check In/Out"
+msgstr "签到/签退"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__check_out_time
+msgid "Check Out Date Time"
+msgstr "签退日期时间"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_company__check_out_time
+#: model:ir.model.fields,field_description:recycle_management.field_res_config_settings__check_out_time
+msgid "Check Out Time"
+msgstr "签退时间"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_res_company
+msgid "Companies"
+msgstr "公司"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__create_uid
+msgid "Created by"
+msgstr "创建者"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__check_in_date
+msgid "Date"
+msgstr "日期"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Enter Company Name"
+msgstr "请输入公司名称"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Enter Email Address"
+msgstr "请输入电子邮箱地址"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Enter Phone Number"
+msgstr "请输入手机号"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Enter WeChat Number"
+msgstr "请输入微信号"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Enter Your Name"
+msgstr "请输入您的姓名"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_account_move_line__gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_purchase_order_line__gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_stock_move__gross_weight
+msgid "Gross Weight"
+msgstr "毛重"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__id
+msgid "ID"
+msgstr ""
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_partner__id_no
+#: model:ir.model.fields,field_description:recycle_management.field_res_users__id_no
+msgid "ID No."
+msgstr "身份证号"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_qr_report
+msgid "If the QR code does not open,"
+msgstr "如果二维码无法打开，"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_account_bank_statement_line__incoming_gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_account_move__incoming_gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_purchase_order__incoming_gross_weight
+#: model:ir.model.fields,field_description:recycle_management.field_stock_picking__incoming_gross_weight
+msgid "Incoming Gross Weight"
+msgstr "进厂毛重"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_account_move
+msgid "Journal Entry"
+msgstr "日记账分录"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_account_move_line
+msgid "Journal Item"
+msgstr "日记账项目"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__write_uid
+msgid "Last Updated by"
+msgstr "最后更新者"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_ir_ui_menu
+msgid "Menu"
+msgstr "菜单"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_account_move_line__net_weight
+#: model:ir.model.fields,field_description:recycle_management.field_purchase_order_line__net_weight
+#: model:ir.model.fields,field_description:recycle_management.field_stock_move__net_weight
+msgid "Net Weight"
+msgstr "净重"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_purchase_order_form_inherit_hide_currency
+msgid "Print"
+msgstr "打印"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_product_product
+msgid "Product Variant"
+msgstr "产品变体"
+
+#. module: recycle_management
+#: model:ir.ui.menu,name:recycle_management.purchase_order_agreement_sub
+msgid "Purchase Agreements"
+msgstr "采购协议"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_purchase_order
+msgid "Purchase Order"
+msgstr "采购订单"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "采购订单明细"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_partner__qr_code
+#: model:ir.model.fields,field_description:recycle_management.field_res_users__qr_code
+msgid "QR Code"
+msgstr "二维码"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_partner__qr_url
+#: model:ir.model.fields,field_description:recycle_management.field_res_users__qr_url
+msgid "QR Code URL"
+msgstr "二维码链接"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_purchase_conf
+msgid "Select the time duration"
+msgstr "选择时间段"
+
+#. module: recycle_management
+#: model:ir.actions.server,name:recycle_management.ir_cron_set_checkout_time_ir_actions_server
+msgid "Set Supplier Checkout Time"
+msgstr "设置供应商签退时间"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_stock_move
+msgid "Stock Move"
+msgstr "库存移动"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Submit"
+msgstr "提交"
+
+#. module: recycle_management
+#: model:ir.ui.menu,name:recycle_management.menu_check_in_out_time
+msgid "Supplier Logs"
+msgstr "供应商日志"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_success_tmpl
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_registration_success_ir_ui_view
+msgid "Thank You!"
+msgstr "谢谢！"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_thankyou
+msgid "Thank you for checking in!"
+msgstr "感谢您的签到！"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "Thank you for visiting. Please click below to confirm your check-in."
+msgstr "感谢您的到访。请点击下方按钮确认签到。"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_not_found
+msgid "The QR code is invalid or the vendor was not recognized."
+msgstr "二维码无效或未识别到供应商。"
+
+#. module: recycle_management
+#. odoo-javascript
+#: code:addons/recycle_management/static/src/js/time_widget.js:0
+msgid "This widget can only be added to 'Char' field"
+msgstr "此小部件只能添加到“字符”字段"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_stock_picking
+msgid "Transfer"
+msgstr "调拨"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_purchase_order_form_inherit_hide_currency
+msgid "Unit"
+msgstr "单位"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_check_in_out_time__partner_id
+msgid "Vendor"
+msgstr "供应商"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_already_exists_page
+msgid "Vendor Already Exists"
+msgstr "供应商已存在"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_qr_report
+msgid "Vendor ID:"
+msgstr "供应商ID："
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_qr_report
+msgid "Vendor Name:"
+msgstr "供应商名称："
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_tmpl_view_form
+msgid "Vendor Onboarding Form"
+msgstr "供应商入驻表单"
+
+
+
+#. module: recycle_management
+#: model:mail.template,subject:recycle_management.vendor_registration_mail_template
+#: model:website.menu,name:recycle_management.menu_vendor_registration
+msgid "Vendor Registration"
+msgstr "供应商注册"
+
+#. module: recycle_management
+#: model:mail.template,name:recycle_management.vendor_registration_mail_template
+msgid "Vendor Registration Email"
+msgstr "供应商注册邮件"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_partner__vendor_uuid
+#: model:ir.model.fields,field_description:recycle_management.field_res_users__vendor_uuid
+msgid "Vendor UUID"
+msgstr "供应商UUID"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_not_found
+msgid "Vendor not found"
+msgstr "未找到供应商"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_onboard_success_tmpl
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_registration_success_ir_ui_view
+msgid "Vendor registration request completed successfully"
+msgstr "供应商注册请求已成功完成"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_res_partner__wechat_no
+#: model:ir.model.fields,field_description:recycle_management.field_res_users__wechat_no
+msgid "WeChat No."
+msgstr "微信号"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_page
+msgid "Welcome,"
+msgstr "欢迎，"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_account_bank_statement_line__yield_percent
+#: model:ir.model.fields,field_description:recycle_management.field_account_move__yield_percent
+#: model:ir.model.fields,field_description:recycle_management.field_purchase_order__yield_percent
+#: model:ir.model.fields,field_description:recycle_management.field_stock_picking__yield_percent
+msgid "Yield"
+msgstr "产量"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_checkin_thankyou
+msgid "Your check-in time has been recorded."
+msgstr "您的签到时间已被记录。"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_already_exists_page
+msgid "You’ve already registered with this email and phone number."
+msgstr "您已使用该电子邮箱和手机号注册。"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_qr_report
+msgid "click here"
+msgstr "点击这里"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Quantity cannot be negative."
+msgstr "数量不能为负。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Quantity cannot be zero"
+msgstr "数量不能为零"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Gross Weight cannot be negative."
+msgstr "毛重不能为负。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Net Weight cannot be negative."
+msgstr "净重不能为负。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Net Weight cannot be zero."
+msgstr "净重不能为零。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Gross Weight cannot be zero."
+msgstr "毛重不能为零。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Unit Price cannot be negative."
+msgstr "单价不能为负。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order_line.py:0
+msgid "Unit Price cannot be zero."
+msgstr "单价不能为零。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order.py:0
+msgid "Expected arrival date can not be less than confirmation date."
+msgstr "预计到达日期不能早于确认日期。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order.py:0
+msgid "The receipt must be validated before you can create the bill."
+msgstr "在创建账单之前，必须验证收货单。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order.py:0
+msgid "Please add at least one product before confirming the Purchase Order."
+msgstr "请在确认采购订单之前添加至少一个产品。"
+
+#. module: recycle_management
+#. odoo-javascript
+#: code:addons/recycle_management/static/src/js/time_widget.js:0
+msgid "Set Time"
+msgstr "设置时间"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/stock_picking.py:0
+msgid "Gross Weight cannot be negative."
+msgstr "毛重不能为负。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/stock_picking.py:0
+msgid "Net Weight cannot be negative."
+msgstr "净重不能为负。
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/stock_picking.py:0
+msgid "Quantity cannot be negative."
+msgstr "数量不能为负。"
+
+
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "You cannot validate an invoice with a negative total amount. You should create a credit note instead. Use the action menu to transform it into a credit note or refund."
+msgstr "您不能验证总金额为负数的发票。您应该创建一张贷项通知单。请使用操作菜单将其转换为贷项通知单或退款。"
+
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__sorted_product_ids
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "Sorted Products"
+msgstr "分拣产品"
+
+#. module: recycle_management
+#: model:ir.actions.act_window,name:recycle_management.action_sorting_order
+#: model:ir.model,name:recycle_management.model_sorting_order
+#: model:ir.model.fields,field_description:recycle_management.field_res_config_settings__is_auto_create_so
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__sorting_order_id
+#: model_terms:ir.ui.view,arch_db:recycle_management.res_partner_view_form_inherit_empezar
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_purchase_conf
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "Sorting Order"
+msgstr "分拣单"
+
+#. module: recycle_management
+#: model:ir.ui.menu,name:recycle_management.menu_sorting_order
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_list
+msgid "Sorting Orders"
+msgstr "分拣单"
+
+#. module: recycle_management
+#: model:ir.model,name:recycle_management.model_sorting_product
+msgid "Sorting Product"
+msgstr "分拣产品"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__stage
+msgid "Stage"
+msgstr "阶段"
+
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__name
+msgid "Sequence Number"
+msgstr "序号"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__partner_id
+msgid "Supplier Name"
+msgstr "供应商名称"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__purchase_order_id
+msgid "Purchase Order Number"
+msgstr "采购订单号"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__lot_no_id
+msgid "Lot No."
+msgstr "批号"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__gross_product_id
+msgid "Gross Product"
+msgstr "毛重产品"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__name
+msgid "Product Name"
+msgstr "产品名称"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "<b>Total</b>"
+msgstr "<b>总计</b>"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_a
+msgid "Total BIN A"
+msgstr "A箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_b
+msgid "Total BIN B"
+msgstr "B箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_c
+msgid "Total BIN C"
+msgstr "C箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_d
+msgid "Total BIN D"
+msgstr "D箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_e
+msgid "Total BIN E"
+msgstr "E箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_f
+msgid "Total BIN F"
+msgstr "F箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_g
+msgid "Total BIN G"
+msgstr "G箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_h
+msgid "Total BIN H"
+msgstr "H箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_i
+msgid "Total BIN I"
+msgstr "I箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_bin_j
+msgid "Total BIN J"
+msgstr "J箱总计"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__total_recycled_weight
+msgid "Total Recycled Weight"
+msgstr "总回收重量"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__recycled_percentage
+msgid "Recycled Weight Percentage"
+msgstr "回收重量百分比"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__scrap_weight
+msgid "Scrap"
+msgstr "废料"
+
+
+#. module: recycle_management
+#: model:ir.model.fields.selection,name:recycle_management.selection__sorting_order__stage__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: recycle_management
+#: model:ir.model.fields.selection,name:recycle_management.selection__sorting_order__stage__in_process
+msgid "In Process"
+msgstr "进行中"
+
+
+#. module: recycle_management
+#: model:ir.model.fields.selection,name:recycle_management.selection__sorting_order__stage__completed
+msgid "Completed"
+msgstr "已完成"
+
+
+
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_a
+msgid "BIN A"
+msgstr "A箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_b
+msgid "BIN B"
+msgstr "B箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_c
+msgid "BIN C"
+msgstr "C箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_d
+msgid "BIN D"
+msgstr "D箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_e
+msgid "BIN E"
+msgstr "E箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_f
+msgid "BIN F"
+msgstr "F箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_g
+msgid "BIN G"
+msgstr "G箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_h
+msgid "BIN H"
+msgstr "H箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_i
+msgid "BIN I"
+msgstr "I箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__bin_j
+msgid "BIN J"
+msgstr "J箱"
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__bin_count
+msgid "Bin Count"
+msgstr "箱数"
+
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_already_exists_page
+msgid "You’ve already registered with this phone number."
+msgstr "您已使用该电子邮箱或手机号注册。"
+
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_purchase_conf
+msgid "Enable automatic creation of sorting orders."
+msgstr "启用自动创建分拣单。"
+
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_already_checked_in
+msgid "Vendor Has Already Checked In"
+msgstr "供应商已签到"
+
+
+#. module: recycle_management
+#: model:ir.actions.report,print_report_name:recycle_management.vendor_qr_code_report
+msgid "'Vendor QR Code'"
+msgstr "'供应商二维码'"
+
+
+#. module: recycle_management
+#: model:ir.actions.report,name:recycle_management.vendor_qr_code_report
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_qr_report
+msgid "Vendor QR Code"
+msgstr "供应商二维码"
+
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.vendor_already_checked_in
+msgid "Vendor is already checked in."
+msgstr "供应商已签到。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "You can only enter value in one BIN field for each product."
+msgstr "每个产品只能在一个箱字段中输入数值。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/purchase_order.py:0
+msgid "The receipt must be validated before you can create the bill."
+msgstr "在创建账单之前，必须先验证收货。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "BIN value  cannot be greater than the Gross Weight."
+msgstr "箱的数值不能大于毛重。"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "In Progress"
+msgstr "进行中"
+
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_product__product_id
+msgid "Product"
+msgstr "产品"
+
+#. module: recycle_management
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "Complete"
+msgstr "完成"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Insufficient stock: Cannot subtract more than available."
+msgstr "库存不足：不能减去超过可用数量。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "No Incoming Picking Type found."
+msgstr "未找到入库拣货类型。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "No stock found for Gross Product in internal locations."
+msgstr "在内部库位未找到毛重产品的库存。"
+
+
+#. module: recycle_management
+#: model:ir.model.fields,field_description:recycle_management.field_sorting_order__picking_ids
+#: model_terms:ir.ui.view,arch_db:recycle_management.view_sorting_order_form
+msgid "Receipts"
+msgstr "收货单"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Total recycled weight cannot exceed gross weight"
+msgstr "总回收重量不能超过毛重"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "BIN value cannot be greater than the Gross Weight."
+msgstr "箱的数值不能大于毛重。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "BIN values cannot be negative."
+msgstr "箱的数值不能为负。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Quantity not available for product"
+msgstr "产品数量不可用"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "You can only enter a value in one BIN field for each product."
+msgstr "每个产品只能在一个箱字段中输入数值。"
+
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Gross product and gross weight must be specified before consuming."
+msgstr "在消耗前必须指定毛重产品和毛重。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Lot number is required to consume the gross product."
+msgstr "消耗毛重产品前必须填写批号。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "No Internal Picking Type found."
+msgstr "未找到内部拣货类型。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "Virtual Sorting Order location not found."
+msgstr "未找到虚拟分拣单库位。"
+
+#. module: recycle_management
+#: model:stock.picking.type,name:recycle_management.picking_type_virtual_to_stock
+msgid "Virtual to Stock Incoming"
+msgstr "虚拟转库存入库"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/sorting_order.py:0
+msgid "WH/Stock location not found."
+msgstr "未找到WH/Stock库位。"
+
+#. module: recycle_management
+#. odoo-python
+#: code:addons/recycle_management/models/res_partner.py:0
+msgid "Records submitted from the website can not be edited."
+msgstr "网站提交的记录不能改"

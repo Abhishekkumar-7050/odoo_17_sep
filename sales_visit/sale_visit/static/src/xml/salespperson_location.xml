@@ -1,0 +1,49 @@
+
+
+
+<!-- <templates>
+    <t t-name="sale_visit.SalespersonDashboard">
+        <div class="dashboard">
+            <div class="sidebar">
+                
+                    <t t-foreach="state.salespeople" t-as="user" t-key="user.name">
+                        
+                        <h4  t-on-click ="(ev) => selectUser(user)">  <t t-esc="user.name" /> </h4> 
+                         
+                        
+                    </t>
+                
+            </div>
+            <div class="map" id= "map" t-ref="map"></div>  This is the map container
+           
+        </div>  
+    </t>
+</templates> -->
+
+
+<templates>
+    <t t-name="sale_visit.SalespersonDashboard" owl="1">
+        <div class="d-flex h-100">
+            <div class="o_salesperson_sidebar p-3 bg-light" style="width: 250px; overflow-y: auto;">
+                <h5>Salespeople</h5>
+                <ul class="list-group">
+                    <t t-foreach="state.salespeople" t-as="user" t-key="user.id">
+                        <li t-att-class="{
+                                'list-group-item list-group-item-action': true,
+                                'active': state.selectedUser and state.selectedUser.id === user.id
+                            }"
+                            t-on-click="() => selectUser(user)"
+                            style="cursor: pointer;">
+                            <t t-esc="user.name"/>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+
+            <div class="flex-grow-1">
+                <div class="map h-100" t-ref="map">
+                    </div>
+            </div>
+        </div>
+    </t>
+</templates>

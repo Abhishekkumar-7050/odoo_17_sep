@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css?family=Inter');
+
+#wrapwrap {
+    overflow: hidden;
+}
+.display-3 {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    color: #3333CC;
+}
+.about-us {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    font-size: 24px;
+    color: #3333CC;
+}
+.about-us-subtitle {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 60px;
+    letter-spacing: -2%;
+    color: #061C3D;
+}
+.lead {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 500;
+    color: #9D9D9D; 
+}
+.categories-section {
+  padding: 50px 0;
+  text-align: center;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.category-card {
+  background: #f4f4f4;
+  border-radius: 20px;
+  padding: 50px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.category-card img {
+  width: 50px;
+  margin-bottom: 15px;
+}
+
+.category-card h3 {
+  margin-bottom: 10px;
+}
+
+.category-card a {
+  color: #3333CC;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.category-card.active {
+  border: 2px solid #3333CC;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.carousel-controls .arrow-btn {
+    background: none;       
+    border: none;    
+    font-size: 24px;       
+    line-height: 1;         
+    padding: 0;             
+    margin: 0;              
+    cursor: pointer;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 220px;      
+    object-fit: cover;  
+    background-color: #f8f9fa;
+    padding: 0px;
+}
+.our-categories {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    font-size: 56px;
+    color: #061C3D;
+}
+.new-product {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    font-size: 56px;
+    color: #061C3D;
+}
+.category-title {
+    font-size: 20px;
+    font-family: Plus Jakarta Sans;
+    font-weight: 500;
+}
+
+.features-section {
+    background-color: #EDEDFF;
+    /* 80px padding top and bottom, as per Figma */
+    padding: 80px 0; 
+}
+
+.feature-item {
+    gap: 32px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #3333CC;
+    color: white;
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    flex-shrink: 0; 
+}
+
+.feature-icon i {
+    font-size: 36px;
+}
+
+.feature-title {
+    color: #3333CC;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.feature-description {
+    color: #555;
+    margin-bottom: 0;
+}
+// :root {
+//   --header-height: 0px;   /* default for mobile */
+// }
+
+@media (min-width: 992px) {
+  :root {
+    --header-height: 150px;  /* desktop */
+  }
+}
+
+body {
+  padding-top: var(--header-height);
+}
+
+
+
+// Apply these styles only on screens smaller than the 'md' breakpoint (768px)
+@media (max-width: 767.98px) {
+
+  .ab-img{
+    margin-bottom: 90px;
+  }
+  
+  // Target the specific banner section you provided
+  .s_banner[data-snippet="s_banner"] {
+    // Reduce top and bottom padding for mobile
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+
+    // Use a standard flex layout for the main row on mobile
+    .o_grid_mode {
+      display: flex;
+      flex-direction: column; // Stack columns vertically
+    }
+
+    // Adjust font sizes for all h1 tags within this banner
+    h1 > span {
+      font-size: 1.75rem !important; // Smaller font size for headings
+    }
+
+    p.lead {
+      font-size: 1rem; // Smaller font for the paragraph
+    }
+
+    // Target the right-side column containing the images (the 5-column grid item)
+    .o_grid_item.g-col-lg-5 {
+      margin-top: 32px;
+      display: flex; // Ensure it's a flex container
+      flex-direction: column; // Stack its content vertically
+      align-items: center; // Center horizontally
+      justify-content: center; // Center vertically if needed
+      width: 100%; // Take full width
+
+      // Target the background circle
+      // It's the first div inside the image container
+      > div:first-child {
+        display: block; // Ensure it's visible (was 'none' before)
+        position: relative !important; // Adjust positioning for flow
+        width: 250px !important; // Smaller fixed width for mobile
+        height: 240px !important; // Smaller fixed height for mobile
+        margin-bottom: 20px; // Add some space below the circle
+        background-size: cover; // Ensure background covers the circle
+      }
+      
+      // Target the group of images (the second div)
+      > .d-flex.align-items-center {
+        position: absolute; // Position images relative to the parent column
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); // Center the images
+        flex-direction: column; // Stack images vertically on mobile
+        gap: 10px !important; // Reduce gap between images
+        
+        // Adjust individual image containers
+        > div {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        // Adjust individual image sizes for mobile
+        img {
+          width: 80px !important; // Even smaller width for mobile images
+          height: auto !important; // Maintain aspect ratio
+          max-width: 100%; // Ensure images don't overflow their container
+        }
+
+        // Adjust the flex-column for the two smaller images
+        .flex-column {
+          flex-direction: row !important; // Make the two smaller images sit side-by-side
+          gap: 10px !important;
+        }
+      }
+    }
+  }
+}

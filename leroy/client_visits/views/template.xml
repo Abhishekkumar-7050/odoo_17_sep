@@ -1,0 +1,105 @@
+<odoo>
+            <template id="live_location_map_template" name="Salesman Live Location">
+              <t t-call="web.layout">
+                <t t-set="title">Salesman Live Location</t>
+          
+               
+                <div id="salesman-location-wrapper" style="height: calc(100vh - 80px); display: flex; overflow: hidden; font-family: 'Segoe UI', sans-serif;">
+                  <div id="sidebar" style="width: 280px; background: #f9f9f9; padding: 20px; border-right: 1px solid #ccc; overflow-y: auto;">
+    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                      <h2 style="font-size: 18px; margin: 0;">Salesman Live Location</h2>
+                      <button id="toggle-user-list" style="
+                        background: none;
+                        border: none;
+                        font-size: 18px;
+                        cursor: pointer;
+                        padding: 0;
+                        line-height: 1;
+                      " title="Toggle User List">▼</button>
+                    </div>
+                    <ul id="user-list" style="list-style: none; padding: 0; margin: 0;"></ul>
+                  </div>
+                  <div id="salesman-map" style="flex: 1; position: relative;"></div>
+                </div>
+        
+                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+                <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+      
+                <t t-js="true">
+                  <script>
+                    let map;
+                    let markers = {};
+          
+                    async function renderMap() {
+                      try {
+                        const response = await fetch("/client_visits/get_tracked_users", {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json",
+                          },
+                          body: JSON.stringify({})
+                        });
+          
+                        const json = await response.json();
+                        const users = json.result;
+          
+                        if (!users.length) {
+                          alert("No users with coordinates found.");
+                          return;
+                        }
+          
+                        // Init Map
+                        map = L.map("salesman-map").setView([users[0].lat, users[0].lng], 13);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+          
+                        const list = document.getElementById("user-list");
+                        users.forEach(user => {
+                          const marker = L.marker([user.lat, user.lng])
+                            .addTo(map)
+                            .bindPopup(user.name);
+                          markers[user.name] = marker;
+          
+                          // Create Sidebar Entry
+                          const li = document.createElement("li");
+                          li.textContent = user.name;
+                          li.style.padding = "10px 15px";
+                          li.style.marginBottom = "10px";
+                          li.style.borderRadius = "6px";
+                          li.style.cursor = "pointer";
+                          li.style.background = "#fff";
+                          li.style.boxShadow = "0 1px 3px rgba(0,0,0,0.1)";
+                          li.onmouseenter = () => li.style.background = "#e6f0ff";
+                          li.onmouseleave = () => li.style.background = "#fff";
+                          li.onclick = () => {
+                            map.setView([user.lat, user.lng], 14);
+                            marker.openPopup();
+                          };
+          
+                          list.appendChild(li);
+                        });
+          
+                      } catch (e) {
+                        console.error("Map load failed:", e);
+                      }
+                    }
+          
+                    document.addEventListener("DOMContentLoaded", () => {
+                      renderMap();
+          
+                      // Toggle User List
+                      const toggleBtn = document.getElementById("toggle-user-list");
+                      const userList = document.getElementById("user-list");
+          
+                      toggleBtn.addEventListener("click", function () {
+                        const isHidden = userList.style.display === "none";
+                        userList.style.display = isHidden ? "block" : "none";
+                        toggleBtn.textContent = isHidden ? "▼" : "▶";
+                      });
+                    });
+                  </script>
+                </t>
+              </t>
+            </template>
+          </odoo>
+          

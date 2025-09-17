@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_form_client_visit" model="ir.ui.view">
+        <field name="name">client.visit.form</field>
+        <field name="model">client.visit</field>
+        <field name="arch" type="xml">
+            <form string="Sales Visit" class="o_form_view">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="open,closed"/>
+                </header>
+                <sheet>
+                   <div class="oe_title">
+                      <h1>
+                        <field name="name"/>
+                      </h1>
+                   </div>
+
+                <group>
+                  <group>
+                     <field name="client_id"/>
+                     <field name="visit_type"/>
+                     <field name="points"/> 
+                  </group>
+
+                  <group>
+                     <field name="salesperson_id"/>
+                  </group>
+                </group>
+
+                <group>
+                  <group string="Check-In">
+                     <field name="checkin_date"/>
+                     <field name="checkin_message"/>
+                      <field name="checkin_url" widget="url"/>
+                      <field name="checkin_complaint"/>
+                  </group>
+        
+                  <group string="Check-Out">
+                     <field name="checkout_date"/>
+                     <field name="checkout_message"/>
+                     <field name="checkout_url"/>
+                     <field name="checkout_complaint"/>
+                  </group>
+
+                </group>
+                  <notebook>
+                    <page string="Description">
+                      <field name="description"/>
+                    </page>
+                  </notebook>
+              </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="view_list_client_visit" model="ir.ui.view">
+        <field name="name">client.visit.list</field>
+        <field name="model">client.visit</field>
+        <field name="arch" type="xml">
+            <list> 
+                <field name="client_id"/>
+                <field name="visit_type"/>
+                <field name="points"/>   
+                <field name="checkin_date"/>
+                <field name="checkin_message"/>
+                 <field name="checkin_url"/>
+            </list>
+        </field>
+    </record>
+
+
+ 
+    <record id="view_client_visit_kanban" model="ir.ui.view">
+        <field name="name">client.visit.kanban</field>
+        <field name="model">client.visit</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="description"/> 
+                <templates>
+                    <t t-name="card">
+                        <div class="o_kanban_record o_kanban_record_clickable">
+                            <strong><field name="name"/></strong><br/>
+                            <span><field name="client_id"/></span><br/>
+                            <span><field name="checkin_date"/></span><br/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+  
+    <record id="action_client_visit" model="ir.actions.act_window">
+        <field name="name">Client Visits</field>
+        <field name="res_model">client.visit</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="client_visits.view_form_client_visit"/>
+        <field name="target">current</field>
+        <field name="context">{'default_salesperson_id': uid}</field>
+    </record>
+
+    <record id="action_client_visits_settings" model="ir.actions.act_window">
+        <field name="name">Sales Visit Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module':'client_visits'}</field>
+    </record>
+  
+    <record id="action_salesman_live_location" model="ir.actions.act_url">
+            <field name="name">Salesman Live Location</field>
+            <field name="url">/client_visits/live_map</field>
+            <field name="target">self</field>
+    </record>
+   
+    <record id="action_client_map" model="ir.actions.client">
+        <field name="name">Client Location Map</field>
+        <field name="tag">client_map_action</field>
+    </record>
+
+
+     <menuitem id="menu_form_client_visit" name="Client Visits" sequence="1"/>    
+    <menuitem id="menu_submit_client" name="Client" parent="menu_form_client_visit" sequence="2" action="action_client_map"/>
+    <menuitem id="menu_salesman_location" name="Salesman Live Location"  parent="menu_form_client_visit" sequence="3" action="action_salesman_live_location"/>
+   
+    <menuitem id="menu_salesman_visit" name="Visits"  parent="menu_form_client_visit" sequence="4" action="action_client_visit"/>
+    <menuitem id="menu_salesman_configuration" name="Configuration"  parent="menu_form_client_visit" sequence="5" action="action_client_visit"/>
+    <!-- <menuitem id="menu_client_visits_settings" name="Settings" parent="menu_salesman_configuration"  action="client_visits.action_client_visits_settings" sequence="7"/>
+    <menuitem id="menu_salesmen_configuration_contacts" name="Contacts"  parent="menu_salesman_configuration" sequence="8" action="action_client_visit"/>
+    <menuitem id="menu_salesmen_configuration_type" name="Visit Type Options"  parent="menu_salesman_configuration" sequence="9" action="action_client_visit"/> -->
+                        
+</odoo>
+    

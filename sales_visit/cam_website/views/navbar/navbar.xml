@@ -1,0 +1,180 @@
+<odoo>
+  <template id="custom_header" inherit_id="website.layout" name="Custom Header with CES Navbar">
+    <xpath expr="//header" position="replace">
+      <header id="ces_header" class="o_header_standard shadow-sm">
+        <div class="ces_header">
+          <div class="d-flex align-items-center justify-content-between" style="background-color:white;">
+
+            <!-- Logo -->
+            <a href="/" class="d-flex align-items-center ms-3"   style="margin-left: 150px;">
+              <img t-att-src="'/cam_website/static/src/img/logo.png'" alt="CES Logo" style="height:45px; "/>
+            </a>
+
+            <!-- Mobile Hamburger -->
+            <button class="navbar-toggler d-lg-none me-3" type="button" id="toggleMenuBtn">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <!-- Desktop Menu -->
+            <nav class="flex-grow-1 mx-4 py-4 d-none d-lg-block">
+              <ul class="nav justify-content-center fw-semibold mb-0">
+                <li class="nav-item"><a href="/" class="nav-link text-dark">Home</a></li>
+                <li class="nav-item"><a href="/customize" class="nav-link text-dark">Customize your Product</a></li>
+                <li class="nav-item"><a href="/about" class="nav-link text-dark">About us</a></li>
+              </ul>
+            </nav>
+
+            <!-- Right Icons -->
+            <div class="d-flex align-items-center gap-3 me-3">
+              <div style="position: relative; min-width: 200px; max-width: 250px;">
+                <i class="fa fa-search"
+                   style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: black;"></i>
+                <input type="text" name="search"
+                      class="form-control form-control-sm rounded-pill ps-4"
+                      placeholder="Search"
+                      style="padding-left: 35px;"/>
+              </div>
+              <a href="tel:+441223298499" class="text-primary fw-bold d-none d-lg-flex align-items-center">
+                <i class="fa fa-phone me-1"></i> +44 1223–298–499
+              </a>
+              <a href="/shop/cart" class="text-dark">
+                <div class="icon-circle">
+                  <img t-att-src="'/cam_website/static/src/img/cart-outline.png'" alt="Cart"/>
+                </div>
+              </a>
+              <a href="/web/login" class="text-dark">
+                <div class="icon-circle">
+                  <img t-att-src="'/cam_website/static/src/img/person-outline.png'" alt="Account"/>
+                </div>
+              </a>
+              <a href="/contactus" class="btn btn-primary rounded-pill px-3 fw-semibold d-none d-lg-inline-block" style="background-color:#333CCC; border:none;">
+                Contact Us
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Category Nav -->
+          <t t-set="parents" t-value="request.env['product.public.category'].sudo().search([('parent_id','=',False)])"/>
+
+
+          <t t-if="request.httprequest.path != '/web/login'">
+          <nav class="d-none d-lg-flex align-items-center justify-content-center flex-wrap"
+              style="background-color: #EEEEFF; padding: 0 20px;">
+            <ul class="nav fw-semibold mb-0 flex-nowrap justify-content-center"
+                style="padding:1% 0; white-space: nowrap;">
+              <t t-foreach="parents[:7]" t-as="parent">
+                <li class="nav-item dropdown">
+                  <a t-if="parent.child_id"
+                    t-att-href="'/shop?category=%s' % parent.id"
+                    class="nav-link dropdown-toggle text-dark"
+                    data-bs-toggle="dropdown">
+                    <t t-esc="parent.name"/>
+                  </a>
+                  <a t-if="not parent.child_id"
+                    t-att-href="'/shop?category=%s' % parent.id"
+                    class="nav-link text-dark">
+                    <t t-esc="parent.name"/>
+                  </a>
+
+                  <t t-if="parent.child_id">
+                    <ul class="dropdown-menu mega-dropdown p-4 shadow border-0 rounded-4" style="width:80vw;">
+                      <div class="row">
+                        <t t-foreach="parent.child_id" t-as="child">
+                          <div class="col-md-3 mb-3">
+                            <h6><a t-att-href="'/shop?category=%s' % child.id" class="text-dark text-decoration-none">
+                              <t t-esc="child.name"/></a></h6>
+                            <t t-if="child.child_id">
+                              <t t-foreach="child.child_id" t-as="subchild">
+                                <a class="dropdown-item" t-att-href="'/shop?category=%s' % subchild.id">
+                                  <t t-esc="subchild.name"/>
+                                </a>
+                              </t>
+                            </t>
+                          </div>
+                        </t>
+                      </div>
+                    </ul>
+                  </t>
+                </li>
+              </t>
+            </ul>
+          </nav>
+          </t>
+
+           <!-- Mobile Menu -->
+          <div class="collapse d-lg-none" id="cesMobileMenu" style="background:#EEEEFF; overflow: hidden;">
+            
+          <!-- Top Level -->
+          <div class="menu-level menu-level-0 active">
+            <ul class="list-unstyled p-3">
+              <li><a href="/" class="d-block py-2">Home</a></li>
+              <li><a href="/customize" class="d-block py-2">Customize your Product</a></li>
+              <li><a href="/about" class="d-block py-2">About us</a></li>
+              <li><hr/></li>
+              <t t-foreach="parents[:7]" t-as="parent">
+                <li>
+                  <a href="javascript:void(0)" class="d-block py-2 fw-bold open-submenu"
+                    t-att-data-target="'menu-%s' % parent.id">
+                    <t t-esc="parent.name"/>
+                  </a>
+                </li>
+              </t>
+            </ul>
+          </div>
+
+          <!-- Submenus -->
+          <t t-foreach="parents[:7]" t-as="parent">
+            <div class="menu-level" t-att-id="'menu-%s' % parent.id">
+              <div class="p-3 border-bottom">
+                <a href="javascript:void(0)" class="back-btn">← Back</a>
+              </div>
+              <ul class="list-unstyled p-3">
+                <t t-foreach="parent.child_id" t-as="child">
+                  <li>
+                    <a class="d-block py-2" t-att-href="'/shop?category=%s' % child.id">
+                      <t t-esc="child.name"/>
+                    </a>
+                  </li>
+                </t>
+              </ul>
+            </div>
+          </t>
+
+          </div>
+        </div>
+
+        <!-- Inline JS -->
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+          const menu = document.getElementById("cesMobileMenu");
+          const toggleBtn = document.getElementById("toggleMenuBtn");
+
+          toggleBtn.addEventListener("click", function () {
+            menu.classList.toggle("active");
+          });
+
+          menu.addEventListener("click", function (e) {
+            if (e.target.classList.contains("open-submenu")) {
+              const targetId = e.target.getAttribute("data-target");
+              const currentMenu = e.target.closest(".menu-level");
+              const nextMenu = document.getElementById(targetId);
+
+              currentMenu.classList.remove("active");
+              nextMenu.classList.add("active");
+            }
+
+            if (e.target.classList.contains("back-btn")) {
+              const currentMenu = e.target.closest(".menu-level");
+              const parentMenu = menu.querySelector(".menu-level-0");
+
+              currentMenu.classList.remove("active");
+              parentMenu.classList.add("active");
+            }
+          });
+        });
+        </script>
+      </header>
+    </xpath>
+  </template>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="vendor_qr_code_report" model="ir.actions.report">
+        <field name="name">Vendor QR Code</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">recycle_management.vendor_qr_report</field>
+        <field name="report_file">recycle_management.vendor_qr_report</field>
+        <field name="print_report_name">'Vendor QR Code'</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="vendor_qr_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <div class="text-center">
+                            <h2>Vendor QR Code</h2>
+                            <h4>Vendor Name: <t t-esc="o.name"/></h4>
+                            <h4>Vendor ID: <t t-esc="o.id_no"/></h4>
+                        </div>
+                        <div class="text-center">
+                            <img t-if="o.qr_code"
+                                t-att-src="'data:image/png;base64,%s' % o.qr_code.decode('utf-8')"
+                                style="width:150px; height:150px;"/>
+                            <p>
+                                If the QR code does not open, <a t-att-href="o.qr_url" target="_blank">click here</a>.
+                            </p>
+                        </div>
+                    </div>
+                </t>
+           </t>
+       </t>
+    </template>
+</odoo>

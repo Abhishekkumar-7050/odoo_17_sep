@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <!-- Vendor Registration Email Template -->
+        <record id="vendor_registration_mail_template" model="mail.template">
+            <field name="name">Vendor Registration Email</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">Vendor Registration</field>
+            <field name="email_from">{{ object.env.user.email or 'example@gmail.com' }}</field>
+            <field name="email_to">{{ object.email or '' }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Dear
+                    <t t-out="object.name or 'Recipient'"></t>,
+                    </p>
+                    <p>We’re excited to invite you to complete your vendor registration with us. To make the process smooth and efficient, we’ve shared a QR code along with this email. 
+                    Simply scan the QR code using your mobile device to proceed with the check in procedures.</p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

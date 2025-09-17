@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_product_under_approval" model="ir.actions.act_window">
+            <field name="name">Under Approval Products</field>
+            <field name="res_model">product.template</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="domain">[('state', '=', 'under_approval')]</field>
+            <field name="groups_id" eval="[(4, ref('product_approval.group_product_manager'))]"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No products are currently waiting for approval.
+                </p>
+            </field>
+        </record>
+
+
+
+   
+        <record id="product_template_form_view_approval" model="ir.ui.view">
+            <field name="name">product.template.form.approval</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,under_approval,approved,not_approved"/>
+                    </header>
+                </xpath>
+            </field>
+        </record>
+<!-- <record id="view_order_form_product_approval" model="ir.ui.view">
+            <field name="name">sale.order.form.product.approval</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']//field[@name='product_template_id']" position="attributes">
+                    <attribute name="domain">[('state', '=', 'approved')]</attribute>
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_move_form_product_approval" model="ir.ui.view">
+            <field name="name">account.move.form.product.approval</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_line_ids']//field[@name='product_id']" position="attributes">
+                    <attribute name="domain">[('state', '=', 'approved')]</attribute>
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_form_product_approval" model="ir.ui.view">
+            <field name="name">stock.picking.form.product.approval</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='move_ids_without_package']//field[@name='product_id']" position="attributes">
+                    <attribute name="domain">[('state', '=', 'approved')]</attribute>
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_purchase_order_form_product_approval" model="ir.ui.view">
+            <field name="name">purchase.order.form.product.approval</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']//field[@name='product_id']" position="attributes">
+                    <attribute name="domain">[('state', '=', 'approved')]</attribute>
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+            </field>
+        </record> -->
+
+
+    <menuitem
+    id="menu_product_under_approval"
+    name="Under Approval Products"
+    parent="sale.product_menu_catalog"
+    groups="product_approval.group_product_manager"
+    action="action_product_under_approval"
+    
+    sequence="40"/>
+
+
+
+   <record id="action_mass_approve" model="ir.actions.server">
+            <field name="name">Mass Approve</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="binding_model_id" ref="product.model_product_template"/>
+            <field name="binding_view_types">list</field>
+            <field name="groups_id" eval="[(4, ref('product_approval.group_product_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">records.action_approve()</field>
+        </record>
+
+    <record id="action_mass_reject" model="ir.actions.server">
+            <field name="name">Mass Not Approve</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="binding_model_id" ref="product.model_product_template"/>
+            <field name="binding_view_types">list</field>
+            <field name="groups_id" eval="[(4, ref('product_approval.group_product_manager'))]"/>
+            <field name="state">code</field>
+            <field name="code">records.action_reject()</field>
+        </record>
+
+  
+
+
+
+    </data>
+</odoo>

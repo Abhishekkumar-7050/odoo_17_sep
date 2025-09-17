@@ -1,0 +1,89 @@
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sale_visit.ClientDashboard" owl="1">
+        <div class="d-flex h-100 bg-white">
+            <div class="d-flex flex-column p-3 border-end" style="width: 280px; overflow-y: auto;">
+                <h5 class="mb-3">
+                    <i class="fa fa-building me-2"/>Clients
+                </h5>
+                <ul class="list-group">
+                    <t t-if="!state.clients.length">
+                        <li class="list-group-item text-muted">Koi client location ke saath nahi mila.</li>
+                    </t>
+                    <t t-foreach="state.clients" t-as="client" t-key="client.id">
+                        <li t-att-class="'list-group-item list-group-item-action' + (state.selectedClient &amp;&amp; state.selectedClient.id === client.id ? ' active' : '')"
+                            t-on-click="() => this.selectClient(client)"
+                            style="cursor: pointer;">
+                            <t t-esc="client.display_name"/>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+            
+            <div class="flex-grow-1" t-ref="map" style="height: 100%;">
+                </div>
+        </div>
+    </t>
+
+</templates> -->
+
+
+
+<!-- <?xml version="1.0" encoding="UTF-8"?> -->
+<templates xml:space="preserve">
+    <t t-name="sale_visit.ClientDashboard" owl="1">
+        <div class="d-flex h-100 bg-white">
+            <div class="d-flex flex-column p-3 border-end" style="width: 280px; overflow-y: auto;">
+                
+                <t t-if="state.isLoading">
+                    <div class="text-center p-4">
+                        <i class="fa fa-spinner fa-spin"/> Loading clients...
+                    </div>
+                </t>
+                
+                <t t-if="!state.isLoading">
+                    <h5 class="mb-2 text-success">
+                        <i class="fa fa-check-circle me-2"/>Nearby Clients
+                    </h5>
+                    <ul class="list-group mb-4">
+                        <t t-if="!state.compliantClients.length">
+                            <li class="list-group-item text-muted small">No clients found within range.</li>
+                        </t>
+                        <t t-foreach="state.compliantClients" t-as="client" t-key="client.id">
+                            <li t-att-class="'list-group-item list-group-item-action p-2' + (state.selectedClient &amp;&amp; state.selectedClient.id === client.id ? ' active' : '')"
+                                t-on-click="() => this.selectClient(client)"
+                                style="cursor: pointer;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-truncate"><t t-esc="client.display_name"/></span>
+                                    <span class="badge bg-success rounded-pill"><t t-esc="client.distance.toFixed(2)"/> km</span>
+                                </div>
+                            </li>
+                        </t>
+                    </ul>
+
+                    <h5 class="mb-2 text-muted">
+                        <i class="fa fa-building me-2"/>Other Clients
+                    </h5>
+                    <ul class="list-group">
+                        <t t-if="!state.otherClients.length &amp;&amp; !state.compliantClients.length">
+                             <li class="list-group-item text-muted small">No clients with "Need Visit" found.</li>
+                        </t>
+                        <t t-foreach="state.otherClients" t-as="client" t-key="client.id">
+                            <li t-att-class="'list-group-item list-group-item-action p-2' + (state.selectedClient &amp;&amp; state.selectedClient.id === client.id ? ' active' : '')"
+                                t-on-click="() => this.selectClient(client)"
+                                style="cursor: pointer;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                     <span class="text-truncate"><t t-esc="client.display_name"/></span>
+                                     <span t-if="client.distance" class="badge bg-secondary rounded-pill"><t t-esc="client.distance.toFixed(2)"/> km</span>
+                                </div>
+                            </li>
+                        </t>
+                    </ul>
+                </t>
+            </div>
+            
+            <div class="flex-grow-1" t-ref="map" style="height: 100%;"/>
+        </div>
+    </t>
+</templates>
